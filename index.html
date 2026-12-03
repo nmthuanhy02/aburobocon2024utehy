@@ -1052,7 +1052,7 @@ document.querySelectorAll('.menu a').forEach(anchor => {
 <div id="imgModal" class="modal">
   <img id="modalImg">
 </div>
-  <!-- ===== NÂNG CẤP: MÀU SẮC / VỀ ĐẦU / REACT ===== -->
+<!-- ===== NÂNG CẤP: MÀU SẮC / VỀ ĐẦU / REACT ===== -->
 <style>
 :root {
   --rc-accent: #ffa500;
@@ -1125,15 +1125,21 @@ html[data-rc-theme] .card:hover,
 html[data-rc-theme] .highlight-img img {box-shadow:0 0 15px rgba(var(--rc-rgb),.5);}
 html[data-rc-theme="light"] #visit-stats .online-label {color:#14713c;}
 
+#rc-controls {
+  position:fixed !important; inset:auto 0 max(18px, env(safe-area-inset-bottom)) 0;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 12px; z-index:10000; pointer-events:none;
+  box-sizing:border-box; isolation:isolate;
+}
 #rc-theme-picker, #rc-top {
-  position:fixed; bottom:18px; z-index:9000;
+  position:static !important; pointer-events:auto;
   color:var(--rc-accent); background:var(--rc-bg);
   border:1px solid var(--rc-accent); border-radius:24px;
   padding:10px 12px; font:600 14px Arial,sans-serif;
   box-shadow:0 4px 14px #0005;
 }
-#rc-theme-picker {left:12px; max-width:170px;}
-#rc-top {right:12px; width:46px; height:46px; font-size:23px; cursor:pointer;}
+#rc-theme-picker {max-width:170px; cursor:pointer;}
+#rc-top {width:46px; height:46px; font-size:23px; cursor:pointer;}
 #rc-reactions {
   max-width:660px; margin:36px auto 0; padding:18px 10px;
   box-sizing:border-box; text-align:center;
@@ -1153,12 +1159,18 @@ html[data-rc-theme="light"] #visit-stats .online-label {color:#14713c;}
 #rc-reaction-list button[aria-pressed="true"] {
   background:rgba(var(--rc-rgb),.18); border-color:var(--rc-accent);
 }
+#rc-top[hidden] {display:none !important;}
+#rc-controls:has(#rc-top[hidden]) {justify-content:flex-start;}
+#rc-reaction-list button strong {display:block; font-size:20px; font-variant-numeric:tabular-nums; margin:3px 0;}
+#rc-reaction-list button:disabled {cursor:default; opacity:.7;}
+#rc-reaction-total {font-size:13px; color:var(--rc-muted); margin:14px 0 0;}
 #rc-reaction-message {font-size:13px; color:var(--rc-muted); margin:14px 0 0;}
 @media(max-width:540px) {
   #rc-reaction-list {grid-template-columns:repeat(3,minmax(0,1fr));}
 }
 </style>
 
+<div id="rc-controls">
 <select id="rc-theme-picker" aria-label="Đổi màu giao diện">
   <option value="original">🎨 Nguyên bản</option>
   <option value="vietnam">🇻🇳 Việt Nam</option>
@@ -1167,19 +1179,21 @@ html[data-rc-theme="light"] #visit-stats .online-label {color:#14713c;}
   <option value="light">☀️ Chế độ sáng</option>
 </select>
 <button id="rc-top" type="button" title="Về đầu trang" aria-label="Về đầu trang" hidden>↑</button>
+</div>
 
 <template id="rc-reaction-template">
   <section id="rc-reactions">
     <h3>Bạn cảm thấy thế nào về hành trình này?</h3>
     <div id="rc-reaction-list" role="group" aria-label="Chọn cảm xúc">
-      <button type="button" data-react="like" aria-pressed="false"><span>👍</span><small>Like</small></button>
-      <button type="button" data-react="love" aria-pressed="false"><span>❤️</span><small>Yêu thích</small></button>
-      <button type="button" data-react="care" aria-pressed="false"><span>🥰</span><small>Thương thương</small></button>
-      <button type="button" data-react="wow" aria-pressed="false"><span>😮</span><small>Wow</small></button>
-      <button type="button" data-react="sad" aria-pressed="false"><span>😢</span><small>Buồn</small></button>
-      <button type="button" data-react="angry" aria-pressed="false"><span>😡</span><small>Tức giận</small></button>
+      <button type="button" disabled data-react="like" aria-pressed="false"><span>👍</span><strong class="rc-count">—</strong><small>Like</small></button>
+      <button type="button" disabled data-react="love" aria-pressed="false"><span>❤️</span><strong class="rc-count">—</strong><small>Yêu thích</small></button>
+      <button type="button" disabled data-react="care" aria-pressed="false"><span>🥰</span><strong class="rc-count">—</strong><small>Thương thương</small></button>
+      <button type="button" disabled data-react="wow" aria-pressed="false"><span>😮</span><strong class="rc-count">—</strong><small>Wow</small></button>
+      <button type="button" disabled data-react="sad" aria-pressed="false"><span>😢</span><strong class="rc-count">—</strong><small>Buồn</small></button>
+      <button type="button" disabled data-react="angry" aria-pressed="false"><span>😡</span><strong class="rc-count">—</strong><small>Tức giận</small></button>
     </div>
-    <p id="rc-reaction-message" aria-live="polite">Hãy để lại cảm xúc của bạn!</p>
+    <p id="rc-reaction-total">Tổng lượt cảm xúc: —</p>
+    <p id="rc-reaction-message" aria-live="polite">Đang kết nối dữ liệu cảm xúc...</p>
   </section>
 </template>
 
@@ -1188,7 +1202,8 @@ html[data-rc-theme="light"] #visit-stats .online-label {color:#14713c;}
   const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
   const save = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
   const themeKey = 'abu2024-theme';
-  const reactKey = 'abu2024-reaction';
+  // Đưa thanh nút ra ngoài panel có transform/backdrop-filter.
+  document.body.appendChild(document.getElementById('rc-controls'));
   const picker = document.getElementById('rc-theme-picker');
   function applyTheme(value) {
     if (!Array.from(picker.options).some(o => o.value === value)) value = 'original';
@@ -1213,20 +1228,112 @@ html[data-rc-theme="light"] #visit-stats .online-label {color:#14713c;}
   if (stats) stats.before(content);
   else if (panel) panel.append(content);
   else return;
-  const buttons = [...document.querySelectorAll('#rc-reaction-list button')];
-  const message = document.getElementById('rc-reaction-message');
-  let selected = get(reactKey) || '';
-  function render() {
-    const active = buttons.find(b => b.dataset.react === selected);
-    buttons.forEach(b => b.setAttribute('aria-pressed',String(b === active)));
-    message.textContent = active ? 'Cảm ơn bạn! Bạn đã chọn '+active.querySelector('small').textContent+'.' : 'Hãy để lại cảm xúc của bạn!';
-  }
-  buttons.forEach(b => b.addEventListener('click', () => {
-    selected = selected === b.dataset.react ? '' : b.dataset.react;
-    save(reactKey,selected); render();
-  }));
-  render();
 })();
+</script>
+
+<!-- ===== FIREBASE: CHỈ THAY KHỐI firebaseConfig ===== -->
+<script type="module">
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  databaseURL: "",
+  projectId: "",
+  appId: ""
+};
+
+const buttons = [...document.querySelectorAll('#rc-reaction-list button')];
+const message = document.getElementById('rc-reaction-message');
+const total = document.getElementById('rc-reaction-total');
+const types = ['like','love','care','wow','sad','angry'];
+let votes = {}, uid = null, loaded = false, connected = false;
+let authReady = false, busy = false, failed = false, notice = '';
+
+function render() {
+  const counts = Object.fromEntries(types.map(t => [t,0]));
+  if (loaded) for (const vote of Object.values(votes)) {
+    if (types.includes(vote)) counts[vote]++;
+  }
+  const ownVote = uid ? votes[uid] : null;
+  for (const button of buttons) {
+    const type = button.dataset.react;
+    button.querySelector('.rc-count').textContent = loaded ? counts[type].toLocaleString('vi-VN') : '—';
+    button.setAttribute('aria-pressed', String(type === ownVote));
+    button.disabled = !loaded || !connected || !authReady || busy || failed;
+  }
+  total.textContent = 'Tổng lượt cảm xúc: ' + (loaded ? Object.values(counts).reduce((a,b)=>a+b,0).toLocaleString('vi-VN') : '—');
+  if (failed) message.textContent = notice || 'Không thể kết nối dữ liệu cảm xúc.';
+  else if (busy) message.textContent = 'Đang lưu cảm xúc...';
+  else if (!loaded || !authReady) message.textContent = 'Đang kết nối dữ liệu cảm xúc...';
+  else if (!connected) message.textContent = 'Mất kết nối. Số liệu có thể chưa cập nhật.';
+  else if (notice) message.textContent = notice;
+  else if (ownVote) message.textContent = 'Đã ghi nhận cảm xúc của bạn. Nhấn lại để hủy hoặc chọn cảm xúc khác.';
+  else message.textContent = 'Hãy để lại cảm xúc của bạn!';
+}
+
+async function connectReactions() {
+  if (!buttons.length) return;
+  if (!firebaseConfig.apiKey || !firebaseConfig.databaseURL || !firebaseConfig.projectId || !firebaseConfig.appId) {
+    failed = true;
+    notice = 'Bộ đếm cảm xúc chưa được kết nối.';
+    render();
+    return;
+  }
+  try {
+    const sdk = 'https://www.gstatic.com/firebasejs/12.0.0/';
+    const [{initializeApp}, {getAuth,onAuthStateChanged,signInAnonymously}, {getDatabase,ref,onValue,runTransaction}] = await Promise.all([
+      import(sdk+'firebase-app.js'),
+      import(sdk+'firebase-auth.js'),
+      import(sdk+'firebase-database.js')
+    ]);
+    const app = initializeApp(firebaseConfig,'abu2024-reactions');
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const path = 'abu2024/reactions';
+    onAuthStateChanged(auth,user => {
+      uid = user ? user.uid : null;
+      authReady = true;
+      render();
+    });
+    onValue(ref(db,'.info/connected'),snap => {
+      connected = snap.val() === true;
+      render();
+    });
+    onValue(ref(db,path),snap => {
+      votes = snap.val() || {};
+      loaded = true;
+      render();
+    },error => {
+      console.error('React read:',error);
+      failed = true;
+      notice = 'Không đọc được dữ liệu cảm xúc. Vui lòng thử lại sau.';
+      render();
+    });
+    for (const button of buttons) button.addEventListener('click',async () => {
+      if (busy || failed || !connected || !loaded || !authReady) return;
+      busy = true; notice = ''; render();
+      try {
+        const user = auth.currentUser || (await signInAnonymously(auth)).user;
+        uid = user.uid;
+        const type = button.dataset.react;
+        // Giao dịch nguyên tử: đổi hoặc hủy duy nhất một phiếu của UID này.
+        const result = await runTransaction(ref(db,path+'/'+uid), old => old === type ? null : type, {applyLocally:false});
+        if (!result.committed) throw new Error('Reaction not committed');
+      } catch(error) {
+        console.error('React write:',error);
+        notice = 'Chưa lưu được cảm xúc. Vui lòng thử lại.';
+      } finally {
+        busy = false; render();
+      }
+    });
+  } catch(error) {
+    console.error('React setup:',error);
+    failed = true;
+    notice = 'Không kết nối được bộ đếm cảm xúc.';
+    render();
+  }
+}
+render();
+connectReactions();
 </script>
 <!-- ===== KẾT THÚC NÂNG CẤP ===== -->
 </body>
