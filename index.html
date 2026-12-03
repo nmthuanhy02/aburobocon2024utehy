@@ -337,13 +337,15 @@ h2 {
 
 <div id="bg"></div>
 <style>
+  
+<!-- PANEL -->
+<div id="panel">
+
 /* ===== BỘ ĐẾM KỶ NIỆM ABU ROBOCON 2024 ===== */
 #abu-countup {
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  width: min(780px, calc(100% - 32px));
+  position: relative;
+  width: min(780px, 100%);
+  margin: 0 auto 36px;
   box-sizing: border-box;
   padding: 18px 16px;
   text-align: center;
@@ -453,9 +455,7 @@ h2 {
   setInterval(update, 1000);
 })();
 </script>
-<!-- PANEL -->
-<div id="panel">
-
+  
   <div id="gioithieu" class="section anchor">
     <h2>Giới thiệu đội tuyển</h2>
     <p id="gioithieu-content"></p> 
