@@ -1758,5 +1758,137 @@ Khát Khao Phi Thường × Vinh Quang Đang Chờ Ta - Nguyễn Trần Trung Qu
 
 <!-- ===== KẾT THÚC TRÌNH PHÁT NHẠC ===== -->
 
+<!-- ===== HIỆU ỨNG CHỮ CHẠY TÊN BÀI HÁT ===== -->
+
+<style>
+
+#rc-music-title {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+.rc-song-track {
+  display: inline-flex;
+  width: max-content;
+  gap: 35px;
+  white-space: nowrap;
+}
+
+.rc-song-track span {
+  flex-shrink: 0;
+}
+
+/* Chỉ chạy khi tên bài hát quá dài */
+
+.rc-song-track.scrolling {
+  animation: rc-song-scroll
+             var(--song-duration, 12s)
+             linear infinite;
+}
+
+@keyframes rc-song-scroll {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(
+      calc(-50% - 17.5px)
+    );
+  }
+
+}
+
+/* Dừng chữ khi tạm dừng nhạc */
+
+#rc-music-player:not(.playing)
+.rc-song-track {
+  animation-play-state: paused;
+}
+
+/* Tôn trọng thiết lập giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-song-track.scrolling {
+    animation: none;
+  }
+}
+
+</style>
+
+<script>
+(function () {
+
+  const title = document.getElementById(
+    "rc-music-title"
+  );
+
+  if (!title) return;
+
+  const songName = title.textContent.trim();
+
+  const track = document.createElement("span");
+
+  track.className = "rc-song-track";
+
+  const first = document.createElement("span");
+  first.textContent = songName;
+
+  const second = document.createElement("span");
+  second.textContent = songName;
+  second.setAttribute("aria-hidden", "true");
+
+  track.appendChild(first);
+  track.appendChild(second);
+
+  title.replaceChildren(track);
+  title.title = songName;
+
+  function updateMarquee() {
+
+    const isLong =
+      first.scrollWidth > title.clientWidth;
+
+    second.hidden = !isLong;
+    second.style.display = isLong ? "" : "none";
+
+    track.classList.toggle(
+      "scrolling", isLong
+    );
+
+    // Tự điều chỉnh tốc độ theo độ dài tên
+
+    const distance = first.scrollWidth + 35;
+
+    const duration = Math.max(
+      5, distance / 30
+    );
+
+    track.style.setProperty(
+      "--song-duration",
+      duration + "s"
+    );
+
+  }
+
+  updateMarquee();
+
+  window.addEventListener(
+    "resize", updateMarquee
+  );
+
+  if (document.fonts) {
+    document.fonts.ready.then(updateMarquee);
+  }
+
+})();
+</script>
+
+<!-- ===== KẾT THÚC HIỆU ỨNG CHỮ CHẠY ===== -->
+
 </body>
 </html>
