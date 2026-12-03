@@ -334,39 +334,53 @@ h2 {
   <a href="#thanhvien">Thành viên</a>
   <a href="#tailieu">Tư liệu</a>
 </div>
+
+
+<style>
 /* ===== BỘ ĐẾM KỶ NIỆM ABU ROBOCON 2024 ===== */
+
 #abu-countup {
   position: relative;
-  width: min(780px, 100%);
+  width: 100%;
+  max-width: 780px;
   margin: 0 auto 36px;
   box-sizing: border-box;
   padding: 18px 16px;
   text-align: center;
-  background: linear-gradient(135deg, rgba(0,20,40,.88), rgba(0,10,25,.82));
+
+  background: linear-gradient(
+    135deg,
+    rgba(0,20,40,.88),
+    rgba(0,10,25,.82)
+  );
+
   border: 1px solid rgba(255,165,0,.65);
   border-radius: 18px;
   backdrop-filter: blur(8px);
   box-shadow: 0 8px 28px rgba(0,0,0,.3);
   color: orange;
-  z-index: 2;
 }
+
 #abu-countup .abu-heading {
   font-size: clamp(14px, 2.2vw, 20px);
   font-weight: bold;
   letter-spacing: 1px;
   margin: 0 0 12px;
 }
+
 #abu-countup .abu-units {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 8px;
 }
+
 #abu-countup .abu-unit {
   padding: 9px 2px;
   background: rgba(255,165,0,.09);
   border: 1px solid rgba(255,165,0,.22);
   border-radius: 10px;
 }
+
 #abu-countup .abu-unit strong {
   display: block;
   font-size: clamp(22px, 4vw, 40px);
@@ -374,85 +388,198 @@ h2 {
   line-height: 1.2;
   color: #ffb347;
 }
+
 #abu-countup .abu-unit span {
   font-size: 11px;
   font-weight: bold;
   color: #ffe0ad;
 }
+
 #abu-countup .abu-date {
   font-size: 12px;
   color: #ffe0ad;
   margin: 9px 0 0;
 }
+
+/* ===== HIỂN THỊ TRÊN ĐIỆN THOẠI ===== */
+
 @media (max-width: 480px) {
-  #abu-countup { padding: 12px; }
-  #abu-countup .abu-units { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-  #abu-countup .abu-unit { padding: 5px 2px; }
+
+  #panel {
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    padding: 16px;
+  }
+
+  #abu-countup {
+    padding: 12px;
+  }
+
+  #abu-countup .abu-units {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #abu-countup .abu-unit {
+    padding: 5px 2px;
+  }
 }
+
 </style>
-<!-- ===== BỘ ĐẾM TIẾN ABU ROBOCON 2024 ===== -->
-<div id="abu-countup" role="timer" aria-live="off" aria-label="Thời gian đã trôi qua kể từ ngày khai mạc ABU Robocon 2024">
-  <p class="abu-heading">ĐÃ</p>
-  <div class="abu-units">
-    <div class="abu-unit"><strong id="abu-years">00</strong><span>NĂM</span></div>
-    <div class="abu-unit"><strong id="abu-months">00</strong><span>THÁNG</span></div>
-    <div class="abu-unit"><strong id="abu-days">00</strong><span>NGÀY</span></div>
-    <div class="abu-unit"><strong id="abu-hours">00</strong><span>GIỜ</span></div>
-    <div class="abu-unit"><strong id="abu-minutes">00</strong><span>PHÚT</span></div>
-    <div class="abu-unit"><strong id="abu-seconds">00</strong><span>GIÂY</span></div>
-  </div>
-  <p class="abu-heading" style="margin:12px 0 0;">KỂ TỪ NGÀY KHAI MẠC ABU ROBOCON 2024</p>
-  <p class="abu-date">12:00 • 25/08/2024 (giờ Việt Nam)</p>
-</div>
-<script>
-(function () {
-  // 12:00 ngày 25/08/2024, giờ Việt Nam (UTC+7).
-  const offset = 7 * 60 * 60 * 1000;
-  const start = Date.parse("2024-08-25T12:00:00+07:00");
-  const fields = ["years", "months", "days", "hours", "minutes", "seconds"];
 
-  function elapsedParts(now) {
-    if (now < start) return [0, 0, 0, 0, 0, 0];
+<!-- ===== ẢNH NỀN CHÍNH ===== -->
 
-    // Dịch sang đồng hồ Việt Nam, dùng UTC getters để không phụ thuộc
-    // múi giờ thiết bị. Ngày 25 tồn tại trong mọi tháng.
-    const localNow = new Date(now + offset);
-    const localStart = new Date(start + offset);
-    let months = (localNow.getUTCFullYear() - localStart.getUTCFullYear()) * 12
-               + localNow.getUTCMonth() - localStart.getUTCMonth();
-
-    function anniversary(m) {
-      return Date.UTC(2024, 7 + m, 25, 12, 0, 0) - offset;
-    }
-    if (now < anniversary(months)) months--;
-
-    let seconds = Math.floor((now - anniversary(months)) / 1000);
-    const days = Math.floor(seconds / 86400);
-    seconds %= 86400;
-    const hours = Math.floor(seconds / 3600);
-    seconds %= 3600;
-    const minutes = Math.floor(seconds / 60);
-    seconds %= 60;
-
-    return [Math.floor(months / 12), months % 12, days, hours, minutes, seconds];
-  }
-
-  function update() {
-    const parts = elapsedParts(Date.now());
-    fields.forEach((field, i) => {
-      document.getElementById("abu-" + field).textContent =
-        String(parts[i]).padStart(2, "0");
-    });
-  }
-  update();
-  setInterval(update, 1000);
-})();
-</script>
 <div id="bg"></div>
-<style>
-  
-<!-- PANEL -->
+
+<!-- ===== KHUNG NỘI DUNG CHÍNH ===== -->
+
 <div id="panel">
+
+  <!-- ===== BỘ ĐẾM TIẾN ABU ROBOCON 2024 ===== -->
+
+  <div id="abu-countup" role="timer" aria-live="off">
+
+    <p class="abu-heading">ĐÃ</p>
+
+    <div class="abu-units">
+
+      <div class="abu-unit">
+        <strong id="abu-years">00</strong>
+        <span>NĂM</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-months">00</strong>
+        <span>THÁNG</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-days">00</strong>
+        <span>NGÀY</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-hours">00</strong>
+        <span>GIỜ</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-minutes">00</strong>
+        <span>PHÚT</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-seconds">00</strong>
+        <span>GIÂY</span>
+      </div>
+
+    </div>
+
+    <p class="abu-heading" style="margin:12px 0 0;">
+      KỂ TỪ NGÀY KHAI MẠC ABU ROBOCON 2024
+    </p>
+
+    <p class="abu-date">
+      12:00 • 25/08/2024 (giờ Việt Nam)
+    </p>
+
+  </div>
+
+  <!-- ===== JAVASCRIPT BỘ ĐẾM ===== -->
+
+  <script>
+  (function () {
+
+    const offset = 7 * 60 * 60 * 1000;
+
+    const start = Date.parse(
+      "2024-08-25T12:00:00+07:00"
+    );
+
+    const fields = [
+      "years",
+      "months",
+      "days",
+      "hours",
+      "minutes",
+      "seconds"
+    ];
+
+    function elapsedParts(now) {
+
+      if (now < start) {
+        return [0, 0, 0, 0, 0, 0];
+      }
+
+      const localNow = new Date(now + offset);
+      const localStart = new Date(start + offset);
+
+      let months =
+        (localNow.getUTCFullYear() -
+        localStart.getUTCFullYear()) * 12
+        + localNow.getUTCMonth()
+        - localStart.getUTCMonth();
+
+      function anniversary(m) {
+
+        return Date.UTC(
+          2024, 7 + m, 25, 12, 0, 0
+        ) - offset;
+
+      }
+
+      if (now < anniversary(months)) {
+        months--;
+      }
+
+      let seconds = Math.floor(
+        (now - anniversary(months)) / 1000
+      );
+
+      const days = Math.floor(seconds / 86400);
+      seconds %= 86400;
+
+      const hours = Math.floor(seconds / 3600);
+      seconds %= 3600;
+
+      const minutes = Math.floor(seconds / 60);
+      seconds %= 60;
+
+      return [
+        Math.floor(months / 12),
+        months % 12,
+        days,
+        hours,
+        minutes,
+        seconds
+      ];
+
+    }
+
+    function update() {
+
+      const parts = elapsedParts(Date.now());
+
+      fields.forEach((field, i) => {
+
+        document.getElementById(
+          "abu-" + field
+        ).textContent =
+          String(parts[i]).padStart(2, "0");
+
+      });
+
+    }
+
+    update();
+    setInterval(update, 1000);
+
+  })();
+  </script>
+
+  <!-- ===== KẾT THÚC BỘ ĐẾM THỜI GIAN ===== -->
+
+  
   <div id="gioithieu" class="section anchor">
     <h2>Giới thiệu đội tuyển</h2>
     <p id="gioithieu-content"></p> 
