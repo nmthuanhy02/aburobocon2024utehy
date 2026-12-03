@@ -1052,5 +1052,182 @@ document.querySelectorAll('.menu a').forEach(anchor => {
 <div id="imgModal" class="modal">
   <img id="modalImg">
 </div>
+  <!-- ===== NÂNG CẤP: MÀU SẮC / VỀ ĐẦU / REACT ===== -->
+<style>
+:root {
+  --rc-accent: #ffa500;
+  --rc-rgb: 255,165,0;
+  --rc-bg: #001426;
+  --rc-panel1: rgba(0,20,40,.85);
+  --rc-panel2: rgba(0,10,25,.95);
+  --rc-muted: #ffe0ad;
+  --rc-ink: #111;
+}
+html[data-rc-theme="vietnam"] {
+  --rc-accent:#ffda55; --rc-rgb:255,218,85;
+  --rc-bg:#400d16; --rc-panel1:#460d18eb; --rc-panel2:#24070ff5;
+  --rc-muted:#fff0b8;
+}
+html[data-rc-theme="tech"] {
+  --rc-accent:#53d5ff; --rc-rgb:83,213,255;
+  --rc-bg:#071e35; --rc-panel1:#0b2945eb; --rc-panel2:#051626f5;
+  --rc-muted:#c6efff;
+}
+html[data-rc-theme="gold"] {
+  --rc-accent:#e6c569; --rc-rgb:230,197,105;
+  --rc-bg:#201c14; --rc-panel1:#282319eb; --rc-panel2:#14110df5;
+  --rc-muted:#f5e6b9;
+}
+html[data-rc-theme="light"] {
+  --rc-accent:#24518a; --rc-rgb:36,81,138;
+  --rc-bg:#f4f6fb; --rc-panel1:#f6f8fceb; --rc-panel2:#e5edf8f5;
+  --rc-muted:#425574; --rc-ink:#fff;
+}
+/* Chỉ ghi đè màu giao diện, không đổi bố cục gốc. */
+html[data-rc-theme] body,
+html[data-rc-theme] .table,
+html[data-rc-theme] .card h3,
+html[data-rc-theme] .menu a,
+html[data-rc-theme] #abu-countup,
+html[data-rc-theme] #abu-countup .abu-unit strong,
+html[data-rc-theme] #visit-stats .visit-title,
+html[data-rc-theme] #visit-stats .visit-label:not(.online-label) {
+  color:var(--rc-accent);
+}
+html[data-rc-theme] #panel {
+  background:linear-gradient(180deg,var(--rc-panel1),var(--rc-panel2));
+}
+html[data-rc-theme] .menu,
+html[data-rc-theme] #abu-countup,
+html[data-rc-theme] #visit-stats .visit-item {
+  background:var(--rc-bg);
+  border-color:rgba(var(--rc-rgb),.35);
+}
+html[data-rc-theme] .menu a,
+html[data-rc-theme] .table th,
+html[data-rc-theme] .table tr:hover,
+html[data-rc-theme] .card,
+html[data-rc-theme] .leaders .card,
+html[data-rc-theme] #abu-countup .abu-unit {
+  background:rgba(var(--rc-rgb),.12);
+}
+html[data-rc-theme] .menu a:hover,
+html[data-rc-theme] .menu a.active {
+  background:var(--rc-accent); color:var(--rc-ink);
+}
+html[data-rc-theme] h2 {border-left-color:var(--rc-accent);}
+html[data-rc-theme] .table td,
+html[data-rc-theme] .table th,
+html[data-rc-theme] #abu-countup .abu-unit {border-color:rgba(var(--rc-rgb),.3);}
+html[data-rc-theme] #abu-countup .abu-unit span,
+html[data-rc-theme] #abu-countup .abu-date {color:var(--rc-muted);}
+html[data-rc-theme] .card:hover,
+html[data-rc-theme] .highlight-img img {box-shadow:0 0 15px rgba(var(--rc-rgb),.5);}
+html[data-rc-theme="light"] #visit-stats .online-label {color:#14713c;}
+
+#rc-theme-picker, #rc-top {
+  position:fixed; bottom:18px; z-index:9000;
+  color:var(--rc-accent); background:var(--rc-bg);
+  border:1px solid var(--rc-accent); border-radius:24px;
+  padding:10px 12px; font:600 14px Arial,sans-serif;
+  box-shadow:0 4px 14px #0005;
+}
+#rc-theme-picker {left:12px; max-width:170px;}
+#rc-top {right:12px; width:46px; height:46px; font-size:23px; cursor:pointer;}
+#rc-reactions {
+  max-width:660px; margin:36px auto 0; padding:18px 10px;
+  box-sizing:border-box; text-align:center;
+  background:var(--rc-bg); color:var(--rc-accent);
+  border:1px solid rgba(var(--rc-rgb),.35); border-radius:16px;
+}
+#rc-reactions h3 {margin:0 0 16px;}
+#rc-reaction-list {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px;}
+#rc-reaction-list button {
+  min-width:0; padding:8px 2px; border-radius:12px; cursor:pointer;
+  background:rgba(var(--rc-rgb),.07); color:var(--rc-accent);
+  border:1px solid transparent; font-family:inherit;
+}
+#rc-reaction-list button span {display:block; font-size:29px; line-height:1.4;}
+#rc-reaction-list button small {display:block; font-size:11px; overflow-wrap:anywhere;}
+#rc-reaction-list button:hover,
+#rc-reaction-list button[aria-pressed="true"] {
+  background:rgba(var(--rc-rgb),.18); border-color:var(--rc-accent);
+}
+#rc-reaction-message {font-size:13px; color:var(--rc-muted); margin:14px 0 0;}
+@media(max-width:540px) {
+  #rc-reaction-list {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+</style>
+
+<select id="rc-theme-picker" aria-label="Đổi màu giao diện">
+  <option value="original">🎨 Nguyên bản</option>
+  <option value="vietnam">🇻🇳 Việt Nam</option>
+  <option value="tech">💠 Công nghệ</option>
+  <option value="gold">🏆 Vinh quang</option>
+  <option value="light">☀️ Chế độ sáng</option>
+</select>
+<button id="rc-top" type="button" title="Về đầu trang" aria-label="Về đầu trang" hidden>↑</button>
+
+<template id="rc-reaction-template">
+  <section id="rc-reactions">
+    <h3>Bạn cảm thấy thế nào về hành trình này?</h3>
+    <div id="rc-reaction-list" role="group" aria-label="Chọn cảm xúc">
+      <button type="button" data-react="like" aria-pressed="false"><span>👍</span><small>Like</small></button>
+      <button type="button" data-react="love" aria-pressed="false"><span>❤️</span><small>Yêu thích</small></button>
+      <button type="button" data-react="care" aria-pressed="false"><span>🥰</span><small>Thương thương</small></button>
+      <button type="button" data-react="wow" aria-pressed="false"><span>😮</span><small>Wow</small></button>
+      <button type="button" data-react="sad" aria-pressed="false"><span>😢</span><small>Buồn</small></button>
+      <button type="button" data-react="angry" aria-pressed="false"><span>😡</span><small>Tức giận</small></button>
+    </div>
+    <p id="rc-reaction-message" aria-live="polite">Hãy để lại cảm xúc của bạn!</p>
+  </section>
+</template>
+
+<script>
+(function () {
+  const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
+  const themeKey = 'abu2024-theme';
+  const reactKey = 'abu2024-reaction';
+  const picker = document.getElementById('rc-theme-picker');
+  function applyTheme(value) {
+    if (!Array.from(picker.options).some(o => o.value === value)) value = 'original';
+    if (value === 'original') delete document.documentElement.dataset.rcTheme;
+    else document.documentElement.dataset.rcTheme = value;
+    picker.value = value;
+  }
+  applyTheme(get(themeKey) || 'original');
+  picker.addEventListener('change', () => {
+    applyTheme(picker.value); save(themeKey,picker.value);
+  });
+
+  const top = document.getElementById('rc-top');
+  const toggleTop = () => { top.hidden = window.scrollY < 300; };
+  window.addEventListener('scroll',toggleTop,{passive:true});
+  toggleTop();
+  top.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  const stats = document.getElementById('visit-stats');
+  const panel = document.getElementById('panel');
+  const content = document.getElementById('rc-reaction-template').content.cloneNode(true);
+  if (stats) stats.before(content);
+  else if (panel) panel.append(content);
+  else return;
+  const buttons = [...document.querySelectorAll('#rc-reaction-list button')];
+  const message = document.getElementById('rc-reaction-message');
+  let selected = get(reactKey) || '';
+  function render() {
+    const active = buttons.find(b => b.dataset.react === selected);
+    buttons.forEach(b => b.setAttribute('aria-pressed',String(b === active)));
+    message.textContent = active ? 'Cảm ơn bạn! Bạn đã chọn '+active.querySelector('small').textContent+'.' : 'Hãy để lại cảm xúc của bạn!';
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    selected = selected === b.dataset.react ? '' : b.dataset.react;
+    save(reactKey,selected); render();
+  }));
+  render();
+})();
+</script>
+<!-- ===== KẾT THÚC NÂNG CẤP ===== -->
 </body>
 </html>
