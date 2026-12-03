@@ -845,36 +845,85 @@ document.querySelectorAll('.menu a').forEach(anchor => {
 });
   </script>
 <!-- ===== THỐNG KÊ TRUY CẬP ===== -->
-<div style="display:flex; flex-wrap:wrap;
-            justify-content:center; gap:30px;
-            margin:40px 0; text-align:center;">
+<style>
+  #visit-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 660px;
+    margin: 40px auto 10px;
+    text-align: center;
+  }
+  #visit-stats .visit-item {
+    min-width: 0;
+    padding: 16px 8px;
+    border: 1px solid rgba(255,165,0,.24);
+    border-radius: 12px;
+    background: rgba(0,20,40,.35);
+    display: grid;
+    grid-template-rows: auto 48px auto;
+    align-items: center;
+    align-content: start;
+    gap: 10px;
+  }
+  #visit-stats .visit-title {
+    margin: 0;
+    font-size: clamp(15px, 2.2vw, 21px);
+    color: orange;
+    min-height: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #visit-stats .visit-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    font-size: 30px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+  #visit-stats .visit-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: orange;
+  }
+  #visit-stats .online-label { color: #35d675; }
+  @media (max-width: 520px) {
+    #visit-stats { grid-template-columns: 1fr; gap: 10px; }
+    #visit-stats .visit-title { min-height: 0; }
+  }
+</style>
 
+<div id="visit-stats">
   <!-- TỔNG LƯỢT TRUY CẬP -->
-  <div>
-    <h3>👁️ Tổng lượt truy cập</h3>
-    <span id="busuanzi_value_site_pv"
-          style="font-size:28px; font-weight:bold;">
-      —
-    </span>
+  <div class="visit-item">
+    <h3 class="visit-title">👁️ Tổng lượt truy cập</h3>
+    <div class="visit-value">
+      <span id="busuanzi_value_site_pv">—</span>
+    </div>
+    <p class="visit-label">TOTAL VIEWS</p>
   </div>
-<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-  
-<!-- BỘ ĐẾM ONLINE KHÔNG CHO CLICK -->
-<div inert style="pointer-events:none; cursor:default;">
 
-  <script id="_wauabu">
-    var _wau = _wau || [];
-    _wau.push([
-      "dynamic",
-      "kkc8figkgg",
-      "abu",
-      "00142635d675",
-      "small"
-    ]);
-  </script>
-
-  <script async src="https://waust.at/d.js"></script>
+  <!-- SỐ NGƯỜI ĐANG ONLINE -->
+  <div class="visit-item">
+    <h3 class="visit-title">🟢 Đang truy cập</h3>
+    <div class="visit-value">
+      <div id="visit-online-widget">
+        <script id="_wauabu">
+          var _wau = _wau || [];
+          _wau.push(["dynamic", "kkc8figkgg", "abu", "00142635d675", "small"]);
+        </script>
+        <script async src="https://waust.at/d.js"></script>
+      </div>
+    </div>
+    <p class="visit-label online-label">ONLINE</p>
+  </div>
 </div>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   
 <div id="imgModal" class="modal">
   <img id="modalImg">
