@@ -327,12 +327,19 @@ h2 {
 <!-- ===== FILE NHẠC TỰ ĐỘNG PHÁT ===== -->
 
 <audio id="rc-background-music"
+       autoplay
        loop
-       preload="none">
+       preload="auto">
 
   <source src="music/BackgroundMusic-1.mp3"
           type="audio/mpeg">
 </audio>
+
+<script>
+  document.getElementById(
+    "rc-background-music"
+  ).volume = 0.35;
+</script>
   
 <!-- MENU -->
 <div class="menu">
@@ -1569,130 +1576,186 @@ Khát Khao Phi Thường × Vinh Quang Đang Chờ Ta - Nguyễn Trần Trung Qu
 
 </button>
 
+
 <!-- ===== ĐIỀU KHIỂN NHẠC ===== -->
 
 <script>
 (function () {
 
   const music = document.getElementById(
-    "rc-background-music"
+    'rc-background-music'
   );
 
   const player = document.getElementById(
-    "rc-music-player"
+    'rc-music-player'
   );
 
   const status = document.getElementById(
-    "rc-music-status"
+    'rc-music-status'
   );
 
-  // Đưa ra ngoài panel để nút luôn
-  // cố định theo màn hình khi cuộn.
-
-  document.body.appendChild(music);
   document.body.appendChild(player);
-
-  // Âm lượng mặc định 35%.
 
   music.volume = 0.35;
 
   let hasPlayed = false;
-  let pending = false;
+  let attempt = 0;
+  let waitingForGesture = true;
 
-  function updatePlayer(playing) {
+  function showPlaying(playing, text) {
 
     player.classList.toggle(
-      "playing", playing
+      'playing', playing
     );
 
     player.setAttribute(
-      "aria-pressed", String(playing)
+      'aria-pressed', String(playing)
     );
 
     player.setAttribute(
-      "aria-label",
-      playing ? "Tạm dừng nhạc" : "Phát nhạc nền"
+      'aria-label',
+      !music.paused
+        ? 'Tạm dừng nhạc'
+        : 'Phát nhạc nền'
     );
 
-    if (playing) {
+    status.textContent = text || (
+      playing
+        ? 'Ⅱ Đang phát nhạc'
+        : hasPlayed
+          ? '▶ Tiếp tục phát nhạc'
+          : '▶ Nhấn để phát nhạc'
+    );
 
+  }
+
+  async function startMusic() {
+
+    const id = ++attempt;
+
+    if (music.paused || music.readyState < 3) {
+      showPlaying(false, 'Đang tải nhạc...');
+    }
+
+    try {
+
+      await music.play();
+
+      if (id !== attempt || music.paused) return;
+
+      waitingForGesture = false;
       hasPlayed = true;
-      status.textContent = "Ⅱ Đang phát nhạc";
 
-    } else {
+      showPlaying(true);
 
-      status.textContent = hasPlayed
-        ? "▶ Tiếp tục phát nhạc"
-        : "▶ Nhấn để phát nhạc";
+    } catch (error) {
+
+      if (id !== attempt) return;
+
+      waitingForGesture =
+        error.name === 'NotAllowedError';
+
+      showPlaying(
+        false,
+        waitingForGesture
+          ? '▶ Chạm để phát nhạc'
+          : 'Không phát được nhạc'
+      );
+
+      console.warn(
+        'Music:', error.name, error.message
+      );
 
     }
 
   }
 
-  player.addEventListener("click", async function () {
+  // PHÁT NHẠC KHI TƯƠNG TÁC LẦN ĐẦU
 
-    if (pending) return;
+  function firstInteraction(event) {
+
+    if (!event.isTrusted ||
+        !waitingForGesture ||
+        player.contains(event.target)) return;
+
+    waitingForGesture = false;
+
+    startMusic();
+
+  }
+
+  document.addEventListener(
+    'click', firstInteraction, true
+  );
+
+  document.addEventListener(
+    'keydown', firstInteraction, true
+  );
+
+  // NHẤN ĐĨA ĐỂ PHÁT HOẶC DỪNG
+
+  player.addEventListener('click', function () {
+
+    waitingForGesture = false;
 
     if (music.paused) {
 
-      pending = true;
-
-      try {
-
-        status.textContent = "Đang tải nhạc...";
-
-        await music.play();
-
-      } catch (error) {
-
-        updatePlayer(false);
-
-        status.textContent = "Không phát được nhạc";
-
-        console.error("Music error:", error);
-
-      } finally {
-
-        pending = false;
-
-      }
+      startMusic();
 
     } else {
 
+      ++attempt;
+      music.autoplay = false;
       music.pause();
+
+      showPlaying(false);
 
     }
 
   });
 
-  // ĐỒNG BỘ TRẠNG THÁI ĐĨA NHẠC
+  // ĐỒNG BỘ HIỆU ỨNG QUAY ĐĨA
 
-  music.addEventListener("playing", function () {
-    updatePlayer(true);
+  music.addEventListener('playing', function () {
+
+    waitingForGesture = false;
+    hasPlayed = true;
+
+    showPlaying(true);
+
   });
 
-  music.addEventListener("pause", function () {
-    updatePlayer(false);
+  music.addEventListener('pause', function () {
+
+    showPlaying(false);
+
   });
 
-  music.addEventListener("waiting", function () {
-    player.classList.remove("playing");
-    status.textContent = "Đang tải nhạc...";
+  music.addEventListener('waiting', function () {
+
+    if (!music.paused) {
+      showPlaying(false, 'Đang tải nhạc...');
+    }
+
   });
 
-  music.addEventListener("ended", function () {
-    updatePlayer(false);
+  music.addEventListener('error', function () {
+
+    waitingForGesture = false;
+
+    showPlaying(
+      false, 'Không tải được bài hát'
+    );
+
   });
 
-  music.addEventListener("error", function () {
-    updatePlayer(false);
-    status.textContent = "Không tải được bài hát";
-  });
+  // TỰ ĐỘNG PHÁT NGAY KHI MỞ WEBSITE
 
-  updatePlayer(false);
+  startMusic();
 
 })();
 </script>
+
 <!-- ===== KẾT THÚC TRÌNH PHÁT NHẠC ===== -->
 
 </body>
