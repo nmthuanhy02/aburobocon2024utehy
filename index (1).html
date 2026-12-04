@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bớp chớp nhất UTEHY</title>
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 250vh;
+  font-family: Arial;
+  color: orange; /* 👈 chữ màu cam */
+}
+
+/* MENU */
+.menu {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  display: flex;
+  gap: 8px;
+  padding: 8px 12px;
+
+  max-width: calc(100% - 20px); /* 👈 QUAN TRỌNG */
+  overflow-x: auto;
+
+  background: rgba(0,0,0,0.7);
+  border-radius: 20px;
+
+  z-index: 9999;
+
+  -webkit-overflow-scrolling: touch; /* mượt mobile */
+}
+
+.menu a {
+  flex: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(255,165,0,0.2);
+  color: orange;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  background: orange;
+  color: black;
+}
+
+/* Background */
+#bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: url("images/backg.png") no-repeat center;
+  background-size: cover;
+  background-position: center 70%;
+
+  z-index: -1;
+  transition: filter 0.2s;
+}
+
+/* PANEL */
+#panel {
+  position: absolute;
+  top: 100vh;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 80%;
+  min-height: 150vh;
+
+  background: linear-gradient(
+    180deg,
+    rgba(0, 20, 40, 0.85),
+    rgba(0, 10, 25, 0.95)
+  );
+
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 40px;
+
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+/* SECTION */
+.section {
+  margin-bottom: 60px;
+}
+
+h2 {
+  border-left: 4px solid orange;
+  padding-left: 10px;
+}
+
+/* tránh bị menu che */
+.anchor {
+  scroll-margin-top: 70px;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  color: orange;
+}
+.table th, .table td {
+  border: 1px solid rgba(255,165,0,0.3);
+  padding: 10px;
+  text-align: left;
+}
+
+.table th {
+  background: rgba(255,165,0,0.2);
+}
+
+.table tr:hover {
+  background: rgba(255,165,0,0.1);
+}
+  /* ===== MEMBERS ===== */
+.members {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  border-radius: 15px;
+  text-align: center;
+  padding: 15px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px orange;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.card h3 {
+  color: orange;
+  margin: 10px 0 5px;
+}
+  /* ===== CHỈ ĐẠO VIÊN ===== */
+.leaders {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.leaders .card {
+  background: linear-gradient(135deg, #001f3f, #003366);
+}
+
+/* TEAM 16 NGƯỜI */
+.members {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+  /* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .members {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .members {
+    grid-template-columns: 1fr;
+  }
+}
+  @media (max-width: 600px) {
+  .menu {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .menu a {
+    flex: none;
+  }
+}
+  .modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal img {
+  max-width: 95%;
+  max-height: 95%;
+  border-radius: 10px;
+  box-shadow: 0 0 20px black;
+}
+  /* ẢNH NỔI BẬT */
+.highlight-img {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.highlight-img img {
+  width: 80%;
+  max-width: 600px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255,165,0,0.5);
+}
+
+/* GALLERY ẢNH NHỎ */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gallery img {
+  width: 180px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.gallery img:hover {
+  transform: scale(1.05);
+}
+  .menu a.active {
+  background: orange;
+  color: black;
+  font-weight: bold;
+}
+  /* ===== TƯ LIỆU ===== */
+#tailieu .gallery img {
+  width: 200px;
+  height: 140px;
+  object-fit: cover;
+}
+
+#tailieu .gallery img:hover {
+  transform: scale(1.08);
+}
+  /* ===== GRID RESPONSIVE TƯ LIỆU ===== */
+#tailieu .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 15px;
+}
+
+#tailieu .gallery img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+#tailieu .gallery img:hover {
+  transform: scale(1.05);
+}
+</style>
+
+</head>
+
+<body>
+<!-- ===== FILE NHẠC TỰ ĐỘNG PHÁT ===== -->
+
+<audio id="rc-background-music"
+       autoplay
+       loop
+       preload="auto">
+
+  <source src="music/BackgroundMusic-1.mp3"
+          type="audio/mpeg">
+</audio>
+
+<script>
+  document.getElementById(
+    "rc-background-music"
+  ).volume = 0.35;
+</script>
+  
+<!-- MENU -->
+<div class="menu">
+  <a href="#gioithieu">Giới thiệu</a>
+  <a href="#luatchoi">Luật chơi</a>
+  <a href="#thanhcong">Hành trình</a>
+  <a href="#thanhtich">Thành tích</a>
+  <a href="#thanhvien">Thành viên</a>
+  <a href="#tailieu">Tư liệu</a>
+</div>
+
+
+<style>
+/* ===== BỘ ĐẾM KỶ NIỆM ABU ROBOCON 2024 ===== */
+
+#abu-countup {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto 36px;
+  box-sizing: border-box;
+  padding: 18px 16px;
+  text-align: center;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0,20,40,.88),
+    rgba(0,10,25,.82)
+  );
+
+  border: 1px solid rgba(255,165,0,.65);
+  border-radius: 18px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 28px rgba(0,0,0,.3);
+  color: orange;
+}
+
+#abu-countup .abu-heading {
+  font-size: clamp(14px, 2.2vw, 20px);
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0 0 12px;
+}
+
+#abu-countup .abu-units {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+#abu-countup .abu-unit {
+  padding: 9px 2px;
+  background: rgba(255,165,0,.09);
+  border: 1px solid rgba(255,165,0,.22);
+  border-radius: 10px;
+}
+
+#abu-countup .abu-unit strong {
+  display: block;
+  font-size: clamp(22px, 4vw, 40px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: #ffb347;
+}
+
+#abu-countup .abu-unit span {
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffe0ad;
+}
+
+#abu-countup .abu-date {
+  font-size: 12px;
+  color: #ffe0ad;
+  margin: 9px 0 0;
+}
+
+/* ===== HIỂN THỊ TRÊN ĐIỆN THOẠI ===== */
+
+@media (max-width: 480px) {
+
+  #panel {
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    padding: 16px;
+  }
+
+  #abu-countup {
+    padding: 12px;
+  }
+
+  #abu-countup .abu-units {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #abu-countup .abu-unit {
+    padding: 5px 2px;
+  }
+}
+
+</style>
+
+<!-- ===== ẢNH NỀN CHÍNH ===== -->
+
+<div id="bg"></div>
+
+<!-- ===== KHUNG NỘI DUNG CHÍNH ===== -->
+
+<div id="panel">
+
+  <!-- ===== BỘ ĐẾM TIẾN ABU ROBOCON 2024 ===== -->
+
+  <div id="abu-countup" role="timer" aria-live="off">
+
+    <p class="abu-heading">CHÚNG TA ĐÃ TRẢI QUA</p>
+
+    <div class="abu-units">
+
+      <div class="abu-unit">
+        <strong id="abu-years">00</strong>
+        <span>NĂM</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-months">00</strong>
+        <span>THÁNG</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-days">00</strong>
+        <span>NGÀY</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-hours">00</strong>
+        <span>GIỜ</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-minutes">00</strong>
+        <span>PHÚT</span>
+      </div>
+
+      <div class="abu-unit">
+        <strong id="abu-seconds">00</strong>
+        <span>GIÂY</span>
+      </div>
+
+    </div>
+
+    <p class="abu-heading" style="margin:12px 0 0;">
+      KỂ TỪ NGÀY KHAI MẠC ABU ROBOCON 2024
+    </p>
+
+    <p class="abu-date">
+      12:00 • 25/08/2024 (giờ Việt Nam)
+    </p>
+
+  </div>
+
+  <!-- ===== JAVASCRIPT BỘ ĐẾM ===== -->
+
+  <script>
+  (function () {
+
+    const offset = 7 * 60 * 60 * 1000;
+
+    const start = Date.parse(
+      "2024-08-25T12:00:00+07:00"
+    );
+
+    const fields = [
+      "years",
+      "months",
+      "days",
+      "hours",
+      "minutes",
+      "seconds"
+    ];
+
+    function elapsedParts(now) {
+
+      if (now < start) {
+        return [0, 0, 0, 0, 0, 0];
+      }
+
+      const localNow = new Date(now + offset);
+      const localStart = new Date(start + offset);
+
+      let months =
+        (localNow.getUTCFullYear() -
+        localStart.getUTCFullYear()) * 12
+        + localNow.getUTCMonth()
+        - localStart.getUTCMonth();
+
+      function anniversary(m) {
+
+        return Date.UTC(
+          2024, 7 + m, 25, 12, 0, 0
+        ) - offset;
+
+      }
+
+      if (now < anniversary(months)) {
+        months--;
+      }
+
+      let seconds = Math.floor(
+        (now - anniversary(months)) / 1000
+      );
+
+      const days = Math.floor(seconds / 86400);
+      seconds %= 86400;
+
+      const hours = Math.floor(seconds / 3600);
+      seconds %= 3600;
+
+      const minutes = Math.floor(seconds / 60);
+      seconds %= 60;
+
+      return [
+        Math.floor(months / 12),
+        months % 12,
+        days,
+        hours,
+        minutes,
+        seconds
+      ];
+
+    }
+
+    function update() {
+
+      const parts = elapsedParts(Date.now());
+
+      fields.forEach((field, i) => {
+
+        document.getElementById(
+          "abu-" + field
+        ).textContent =
+          String(parts[i]).padStart(2, "0");
+
+      });
+
+    }
+
+    update();
+    setInterval(update, 1000);
+
+  })();
+  </script>
+
+  <!-- ===== KẾT THÚC BỘ ĐẾM THỜI GIAN ===== -->
+
+  
+  <div id="gioithieu" class="section anchor">
+    <h2>Giới thiệu đội tuyển</h2>
+    <p id="gioithieu-content"></p> 
+  </div>
+  
+<div id="luatchoi" class="section anchor">
+    <h2>Đề tài và luật chơi</h2>
+    <p id="luatchoi-content"></p> 
+  </div>
+  
+  <div id="thanhcong" class="section anchor">
+    <h2>Sự nỗ lực thi đấu....</h2>
+    <div id="thanhcong-content"></div>
+  </div>
+  
+    <div id="abu" class="section anchor">
+    <h2>...Trở thành đại diện Việt Nam tham dự ABU Robocon Châu Á - Thái Bình Dương</h2>
+    <div id="abu-content"></div>
+  </div>
+
+    <div id="thanhtich" class="section anchor">
+    <h2>Thành tích</h2>
+    <div id="thanhtich-content"></div>
+  </div>
+  
+<div id="thanhvien" class="section anchor">
+  <h2>Thành viên</h2>
+  <!-- CHỈ ĐẠO VIÊN -->
+  <div class="leaders" id="leaders"></div>
+
+  <!-- TEAM -->
+  <div class="members" id="members"></div>
+</div>
+  
+  <div id="tailieu" class="section anchor">
+  <h2>Tư liệu</h2>
+  <div class="gallery" id="tailieu-gallery"></div>
+</div>
+
+<script>
+window.addEventListener("scroll", function() {
+  let scroll = window.scrollY;
+  let max = window.innerHeight;
+
+  let bg = document.getElementById("bg");
+  let panel = document.getElementById("panel");
+
+  // Blur background
+  let blur = Math.min(scroll / 60, 12);
+  bg.style.filter = "blur(" + blur + "px)";
+
+  // Hiện panel
+  if (scroll > max * 0.3) {
+    panel.style.opacity = 1;
+  } else {
+    panel.style.opacity = 0;
+  }
+});
+// ===== NỘI DUNG CÓ THỂ SỬA Ở ĐÂY =====
+const gioiThieuContent = `
+Đội tuyển SKH CK1 chính thức được khai sinh vào cuối năm 2023, theo quyết định thành lập các đội hình nòng cốt tham dự Cuộc thi Sáng tạo Robot Việt Nam 2024 của trường Đại học Sư phạm Kỹ thuật Hưng Yên. Sánh bước cùng những người anh em SKH Tech, Automation, Phoenix và Asio, SKH-CK1 là sự hội tụ của 14 'chiến binh' ưu tú thuộc khóa 18 đến từ hai khoa Điện - Điện tử và Cơ khí. Dưới sự dẫn dắt của 'người thầy dày dạn trận mạc' – TS. Nguyễn Anh Tuấn, giảng viên khoa Cơ khí với hơn 20 năm kinh nghiệm chinh chiến, tập thể SKH-CK1 đã đồng lòng viết nên một trong những chương chói lọi nhất trong lịch sử Robocon nhà trường.
+<div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+  <img src="images/tapthevn2.JPG" style="width:280px; border-radius:10px;">
+  <img src="images/rbbt2.JPG" style="width:280px; border-radius:10px;">
+  <img src="images/rbtd2.JPG" style="width:280px; border-radius:10px;">
+</div>
+`;
+  
+const luatChoiHTML = `
+<h3>1. Chủ đề: "Ngày mùa" (Harvest Day)</h3>
+<p>Lấy ý tưởng từ việc canh tác lúa trên các thửa ruộng bậc thang, tôn vinh nét văn hóa nông nghiệp của Việt Nam.</p>
+<div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+  <img src="images/sandau.jpg" style="width:280px; border-radius:10px;">
+  </div>
+<h3>2. Sân thi đấu và Robot</h3>
+<ul>
+  <li>Sân thi đấu: Chia làm 3 vùng (Gieo mạ - Thu hoạch - Silo)</li>
+  <li>Đội hình:
+    <ul>
+      <li>Robot 1 (R1): Điều khiển hoặc tự động</li>
+      <li>Robot 2 (R2): Tự động hoàn toàn</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>3. Các giai đoạn và Cách tính điểm</h3>
+
+<table class="table">
+  <tr>
+    <th>Giai đoạn</th>
+    <th>Nhiệm vụ</th>
+    <th>Điểm</th>
+  </tr>
+  <tr>
+    <td>Giai đoạn 1</td>
+    <td>Trồng mạ vào Vùng 1</td>
+    <td>10 điểm / bó</td>
+  </tr>
+  <tr>
+    <td>Giai đoạn 2</td>
+    <td>Thu hoạch thóc</td>
+    <td>10 điểm / lần</td>
+  </tr>
+  <tr>
+    <td>Giai đoạn 3</td>
+    <td>Ném thóc vào Silo</td>
+    <td>30 điểm / hạt</td>
+  </tr>
+</table>
+
+<p><b>Lưu ý:</b> Số thóc ≤ số bó mạ đã trồng.</p>
+
+<h3>4. Chiến thắng "Mùa vàng"</h3>
+<ul>
+  <li>Ít nhất 3 Silo có thóc</li>
+  <li>Các Silo phải đầy</li>
+  <li>Thóc của đội nằm trên cùng</li>
+</ul>
+
+<p>⏱️ Thời gian: tối đa 3 phút. Nếu không có "Mùa vàng", đội nhiều điểm hơn thắng.</p>
+`;
+  
+  const thanhCongHTML = `
+<p><b>Ngày 4/5/2024</b>,  Vòng loại Robocon toàn quốc chính thức khởi tranh, 64 đội tuyển đến từ các trường đại học, cao đẳng khắp cả nước sẽ thi đấu độc lập để chọn ra 32 đội có thành tích tốt nhất tham dự vòng chung kết.</p>
+
+<p>Trong thử thách lần này, các đội tuyển SKH đã dễ dàng vượt qua và xuất sắc chia sẻ cho nhau 5 vị trí top đầu trong số 32 đội thi tham gia. Sau những lá thăm chia bảng đầy ẩn số, SKH CK1 rơi vào một bảng đấu đòi hỏi sự tập trung cao độ. Tuy nhiên, với bản lĩnh của những "chiến binh" đến từ Đại học Sư phạm Kỹ thuật Hưng Yên, đội đã nhanh chóng khẳng định bản lĩnh bằng những chiến thắng thuyết phục để tiến thẳng vào vòng loại trực tiếp.
+</p>
+
+<h3>1. Những cuộc đối đầu nghẹt thở</h3>
+
+<p><b>Tại Tứ kết:</b> SKH CK1 đã có màn chạm trán đầy duyên nợ với đại diện mạnh nhất của Đại học Lạc Hồng là LH-VFLAME. Đây được coi là trận "Chung kết sớm" khi robot của hai đội liên tục giằng co từng vị trí trên silo. Bằng chiến thuật hợp lý và sự chính xác của Robot tự đông, SKH CK1 đã xuất sắc giành chiến thắng tuyệt đối "Mùa vàng" ở giây thứ 151, tiễn đối thủ ra về trong sự ngỡ ngàng của khán giả.
+</p>
+
+<p><b>Tại Bán kết:</b> Đối đầu với "người anh em" cùng trường là SKH-TECH, SKH CK1 tiếp tục chứng tỏ sự ổn định kinh ngạc. Trận đấu diễn ra với tốc độ chóng mặt, và một lần nữa, SKH CK1 ghi tên mình vào trận đấu cuối cùng sau khi hoàn thành "Mùa vàng" ở giây thứ 172.
+<div style="display:flex; gap:15px; flex-wrap:wrap; justify-content:center;">
+  <img src="images/rbcvn1.JPG" style="width:280px; border-radius:10px;">
+</div>
+</p>
+
+<h3>2. Trận Chung kết lịch sử: "Nội chiến" Hưng Yên</h3>
+
+<p>Đêm chung kết toàn quốc diễn ra tại Nhà thi đấu Tây Hồ (Hà Nội) là một kịch bản không thể tin nổi khi cả hai đội bước vào sân đều mang màu cờ sắc áo của UTEHY: SKH CK1 và SKH AUTOMATION.
+Vì quá hiểu lối chơi của nhau, trận đấu diễn ra theo thế trận phòng thủ cực kỳ chặt chẽ. Cả hai đội liên tục "đè" bóng, ngăn cản đối phương đặt hạt thóc ở vị trí trên cùng của silo để phá thế "Mùa vàng". Tiếng hò reo của cổ động viên như nổ tung nhà thi đấu khi từng giây trôi qua là một cuộc đấu trí căng thẳng về chiến thuật.
+</p>
+<div style="position:relative; padding-bottom:56.25%; height:0; margin-top:20px;">
+  <iframe 
+    src="https://www.youtube.com/embed/JK9Kp-TGEx4"
+    style="position:absolute; top:0; left:0; width:100%; height:100%;"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+<h3>3. Kết quả và Vinh quang</h3>
+
+<p>Dù cuối cùng SKH CK1 dừng chân ở vị trí Á quân đầy tiếc nuối khi thua sát nút về điểm số trước SKH AUTOMATION, nhưng vị trí này là quá đủ để hiện thực hóa giấc mơ lớn hơn.
+Với thành tích này, SKH CK1 chính thức trở thành Việt Nam 2, cùng với nhà vô địch đồng hành đại diện cho quốc gia tiến ra đấu trường quốc tế: ABU Robocon 2024 tổ chức tại Quảng Ninh.
+Hành trình của SKH CK1 tại Robocon 2024 không chỉ là câu chuyện về những con số hay kỹ thuật, mà là biểu tượng cho tinh thần bền bỉ và sự thống trị tuyệt đối của ngôi trường kỹ thuật mang tên Hưng Yên trong mùa giải năm ấy.
+</b>.</p>
+`;
+
+ const abuHTML = `
+ <p>Sau khi xuất sắc ghi tên mình vào lịch sử với tư cách là một trong hai đại diện ưu tú nhất của Việt Nam tham dự Vòng chung kết Robocon Châu Á - Thái Bình Dương (ABU Robocon 2024), SKH CK1 chính thức khoác lên mình màu cờ sắc áo mới với tên gọi: Đội tuyển Việt Nam 2.</p>
+<p>Đứng trước ngưỡng cửa của đấu trường quốc tế, đội đã nhận được sự tin tưởng và đầu tư mạnh mẽ chưa từng có. Không chỉ dừng lại ở việc bổ sung những nhân sự kỹ thuật tinh nhuệ, một nguồn ngân sách lớn cũng đã được rót vào để thực hiện chiến dịch "tái cấu trúc" toàn diện. Những bộ khung cơ khí được thiết kế tối ưu hóa, hệ thống điều khiển được nâng cấp với các thuật toán AI tiên tiến, giúp robot đạt đến độ chính xác và tốc độ vượt trội.</p>
+<p>Với sự hậu thuẫn vững chắc về nguồn lực và một tinh thần thép đã được tôi luyện qua những trận đấu nghẹt thở trong nước, Việt Nam 2 không tới Quảng Ninh chỉ để giao lưu. Toàn đội tiến về phía trước với một mục tiêu duy nhất, một khát khao cháy bỏng: Chinh phục đỉnh cao cao nhất – Chiếc cúp vô địch ABU Robocon 2024.
+</p>
+<div style="position:relative; padding-bottom:56.25%; height:0; margin-top:20px;">
+  <iframe 
+    src="https://www.youtube.com/embed/hz-Ah4eVuz4"
+    style="position:absolute; top:0; left:0; width:100%; height:100%;"
+    frameborder="0"
+    allowfullscreen>
+  </iframe>
+</div>
+<h3>1. Giai đoạn Test-run: Bước khởi động cần thiết</h3>
+<div class="box">
+<p><b>Thử thách:</b>: Sân thi đấu quốc tế có độ phẳng và ánh sáng khác biệt so với sân tập tại Hưng Yên. Hệ thống xử lý ảnh (AI) của Robot 2 cần được tinh chỉnh liên tục để nhận diện chính xác hạt thóc trong điều kiện ánh sáng nhà thi đấu đa năng tỉnh Quảng Ninh.</p>
+<p><b>Cải tiến:</b> Nhóm kỹ thuật đã làm việc xuyên đêm để trainning lại robot với hơn 5000 bức ảnh, giúp tối ưu hóa thuật toán di chuyển, đảm bảo Robot 2 có thể phân biệt màu thóc chính xác, nhanh nhóng ghi điểm tạo lợi thế </p>
+</div>
+
+<h3>2. Vòng bảng: Khẳng định sức mạnh chủ nhà</h3>
+<div class="box">
+<ul>
+<p>Nằm trong bảng đấu có sự góp mặt của các đối thủ sừng sỏ Trung Quốc và Indonesia, Việt Nam 2 (SKH CK1) đã thể hiện một phong độ hủy diệt:</p>
+<p>Đội liên tục xác lập những chiến thắng tuyệt đối "Mùa vàng" với thời gian ấn tượng, thường dưới 150 giây, đặc biệt là trận đấu với đội tuyển Trung Quốc, Việt Nam 2 đã thi đấu cực kỳ mạnh mẽ, áp đảo đối thủ khiến cả khán đài bùng nổ.</p>
+<p>Sự phối hợp nhịp nhàng giữa hai robot giúp SKH CK1 chiếm lĩnh các silo chứa thóc một cách nhanh chóng, khiến các đối thủ cùng bảng gần như không có cơ hội phản kháng. Kết thúc vòng bảng, Việt Nam 2 tiến vào tứ kết với vị thế ứng cử viên hàng đầu cho chức vô địch.</p>
+<p></p>
+</ul>
+</div>
+
+<h3>3. Tứ kết & Bán kết: Cuộc đối đầu lịch sử</h3>
+<div class="box">
+<p><b>Tứ kết:</b> Đối đầu với Thái Lan, SKH CK1 không hề chủ quan mà tiếp tục tận dụng lợi thế về thiết kế cơ khí và thuật toán điều khiển để giành chiến thắng thuyết phục để ghi tên mình vào bán kết gặp người đồng đội Việt Nam 1.</p>
+
+<p><b>Bán kết (Nội chiến Việt Nam):</b></p>
+<ul>
+  <li>SKH CK1 vs SKH AUTOMATION</li>
+<p>Định mệnh một lần nữa đưa Việt Nam 2 (SKH CK1) đối đầu với Việt Nam 1 (SKH AUTOMATION). Đây được coi là trận đấu cảm xúc nhất giải. Cả hai đội đều quá hiểu nhau, tạo nên một màn rượt đuổi điểm số nghẹt thở.
+Hai đội liên tục chặn đứng cơ hội ghi điểm "Mùa vàng" của nhau.</p>
+<p>Kết quả cuối cùng, SKH CK1 dừng bước trước SKH AUTOMATION với một khoảng cách điểm số cực kỳ sát sao, nhường bước cho đội bạn tiến vào chung kết gặp Hồng Kông.</p>
+</ul>
+</div>
+
+<h3>4. Kết quả chung cuộc</h3>
+<div class="box highlight">
+<ul>
+<p>Dù không thể góp mặt trong trận chung kết cuối cùng, nhưng những gì SKH CK1 thể hiện đã thuyết phục hoàn toàn hội đồng chuyên môn và khán giả:</p>
+  <li>🥉 Giải Ba (đồng hạng Nhật Bản)</li>
+  <li>🏆 Giải thưởng đặc biệt ABU Award - Giải thưởng cho đội có màn trình diễn xuất sắc nhất giải đấu</li>
+</ul>
+</div>
+`;
+const thanhtichHTML =`
+<div class="highlight-img">
+  <img src="images/CUP (2).png">
+</div>
+
+<!-- ẢNH PHỤ -->
+<div class="gallery">
+  <img src="images/chungnhangiainhi.jpg">
+  <img src="images/chungnhan.jpg">
+  <img src="images/2NDRNU.png">
+  <img src="images/ABURBC.png">
+</div>`;
+
+// ===== GÁN NỘI DUNG =====
+document.getElementById("gioithieu-content").innerHTML = gioiThieuContent;
+document.getElementById("luatchoi-content").innerHTML = luatChoiHTML;
+document.getElementById("thanhcong-content").innerHTML = thanhCongHTML;
+document.getElementById("abu-content").innerHTML = abuHTML;
+document.getElementById("thanhtich-content").innerHTML = thanhtichHTML;
+// ===== DATA THÀNH VIÊN =====
+// ===== CHỈ ĐẠO VIÊN =====
+const leadersData = [
+  { name: "NGUYỄN ANH TUẤN", role: "CHỈ ĐẠO VIÊN", img: "images/Cu.png" },
+  { name: "VŨ ĐÌNH ĐẠT", role: "CHỈ ĐẠO VIÊN", img: "images/Cu Dat.png" }
+];
+
+// ===== TEAM 16 NGƯỜI =====
+const membersData = [
+  { name: "NGUYỄN VŨ ĐIỆP", role: "Cơ khí", img: "images/Diep.png" },
+  { name: "NGUYỄN MẠNH THUẬN", role: "Điện - Điện tử", img: "images/Thuan.jpg" },
+  { name: "NGUYỄN TRẦN ANH DUY", role: "Điện - Điện tử", img: "images/AnhDuy.jpeg" },
+  { name: "VŨ ĐÌNH HOAN", role: "Cơ khí", img: "images/Hoan.png" },
+  { name: "ĐỖ QUANG SƠN", role: "Điện - Điện tử", img: "images/063.JPG" },
+  { name: "KHÚC NGỌC HÀ", role: "Điện - Điện tử", img: "https://via.placeholder.com/200" },
+  { name: "TRẦN THÁI DƯƠNG", role: "Điện - Điện tử", img: "images/Duongtran.jpeg" },
+  { name: "PHẠM PHƯƠNG NAM", role: "Cơ khí", img: "images/Phạm Phương Nam.jpg" },
+  { name: "VŨ VĂN NAM", role: "Cơ khí", img: "https://via.placeholder.com/200" },
+  { name: "ĐINH HOÀNG ANH", role: "Điện - Điện tử", img: "images/dinhhoanga.jfif" },
+  { name: "LÊ TRUNG KIÊN", role: "Cơ khí", img: "images/Trungkien.png" },
+  { name: "NGUYỄN HUY HƯNG", role: "Cơ khí", img: "images/HungTRoc.jpg" },
+  { name: "NGUYỄN VĂN KIÊN", role: "Cơ khí", img: "https://via.placeholder.com/200" },
+  { name: "DOÃN TRUNG QUÝ", role: "Cơ khí", img: "images/Quý.jpg" },
+  { name: "ĐÀO BÌNH DƯƠNG", role: "Cơ khí", img: "https://via.placeholder.com/200" },
+  { name: "NGUYỄN MINH HUỆ", role: "Cơ khí", img: "images/Hue.JPG" },
+];
+  // leaders
+let leadersHTML = "";
+leadersData.forEach(m => {
+  leadersHTML += `
+    <div class="card">
+      <img src="${m.img}">
+      <h3>${m.name}</h3>
+      <p>${m.role}</p>
+    </div>
+  `;
+});
+document.getElementById("leaders").innerHTML = leadersHTML;
+
+// members
+let membersHTML = "";
+membersData.forEach(m => {
+  membersHTML += `
+    <div class="card ${m.isCaptain ? 'captain' : ''}">
+      <img src="${m.img}">
+      <h3>${m.name}</h3>
+      <p>${m.role}</p>
+    </div>
+  `;
+});
+document.getElementById("members").innerHTML = membersHTML;
+    const taiLieuImages = [
+  "images/ubndtinh.jpg",
+  "images/Bằng khen.JPG",
+  "images/bkabu.jpg",
+  "images/high.JPG",
+  "images/vinhdanhbangkhen.JPG",
+  "images/tapthe1.JPG",
+  "images/tapthe2.JPG",
+  "images/skh.png",
+  "images/khanhvy.JPG",
+  "images/HNT.jpg",
+  "images/thunggooo.jpg",
+  "images/rbcvn3.JPG",
+      "images/01.jpg",
+      "images/045.JPG",
+      "images/giaoluu.JPG",
+      "images/11.JPG",
+      "images/12.JPG",
+      "images/05.JPG",
+      "images/055.JPG",
+      "images/061.JPG",
+];
+  let taiLieuHTML = "";
+
+taiLieuImages.forEach(src => {
+  taiLieuHTML += `<img src="${src}">`;
+});
+
+document.getElementById("tailieu-gallery").innerHTML = taiLieuHTML;
+function enableImageZoom() {
+  const modal = document.getElementById("imgModal");
+  const modalImg = document.getElementById("modalImg");
+
+  document.body.addEventListener("click", function(e) {
+    if (e.target.tagName === "IMG" && !modal.contains(e.target)) {
+      modal.style.display = "flex";
+      modalImg.src = e.target.src;
+    }
+  });
+
+  modal.onclick = () => {
+    modal.style.display = "none";
+  };
+}
+
+// 👉 GỌI HÀM NGAY DƯỚI
+document.addEventListener("DOMContentLoaded", enableImageZoom, { once: true });
+  const sections = document.querySelectorAll(".section");
+const menuLinks = document.querySelectorAll(".menu a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY - 100; // trừ menu
+    const sectionHeight = section.offsetHeight;
+
+    if (window.scrollY >= sectionTop &&
+        window.scrollY < sectionTop + sectionHeight) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  menuLinks.forEach(link => {
+    link.classList.remove("active");
+
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
+  function smoothScroll(targetY, duration = 600) {
+  const startY = window.scrollY;
+  const diff = targetY - startY;
+  let start;
+
+  function step(timestamp) {
+    if (!start) start = timestamp;
+    const time = timestamp - start;
+    const percent = Math.min(time / duration, 1);
+
+    window.scrollTo(0, startY + diff * easeInOut(percent));
+
+    if (time < duration) {
+      requestAnimationFrame(step);
+    }
+  }
+
+  function easeInOut(t) {
+    return t < 0.5
+      ? 2 * t * t
+      : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  }
+
+  requestAnimationFrame(step);
+}
+
+document.querySelectorAll('.menu a').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+});
+  </script>
+<!-- ===== THỐNG KÊ TRUY CẬP ===== -->
+<style>
+  #visit-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 660px;
+    margin: 40px auto 10px;
+    text-align: center;
+  }
+  #visit-stats .visit-item {
+    min-width: 0;
+    padding: 16px 8px;
+    border: 1px solid rgba(255,165,0,.24);
+    border-radius: 12px;
+    background: rgba(0,20,40,.35);
+    display: grid;
+    grid-template-rows: auto 48px auto;
+    align-items: center;
+    align-content: start;
+    gap: 10px;
+  }
+  #visit-stats .visit-title {
+    margin: 0;
+    font-size: clamp(15px, 2.2vw, 21px);
+    color: orange;
+    min-height: 2.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #visit-stats .visit-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    font-size: 30px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+  #visit-stats .visit-label {
+    margin: 0;
+    font-size: 12px;
+    font-weight: bold;
+    color: orange;
+  }
+  #visit-stats .online-label { color: #35d675; }
+  @media (max-width: 520px) {
+    #visit-stats { grid-template-columns: 1fr; gap: 10px; }
+    #visit-stats .visit-title { min-height: 0; }
+  }
+</style>
+
+<div id="visit-stats">
+  <!-- TỔNG LƯỢT TRUY CẬP -->
+  <div class="visit-item">
+    <h3 class="visit-title">👁️ Tổng lượt truy cập</h3>
+    <div class="visit-value">
+      <span id="busuanzi_value_site_pv">—</span>
+    </div>
+    <p class="visit-label">TOTAL VIEWS</p>
+  </div>
+
+  <!-- SỐ NGƯỜI ĐANG ONLINE -->
+  <div class="visit-item">
+    <h3 class="visit-title">🟢 Đang truy cập</h3>
+    <div class="visit-value">
+      <div id="visit-online-widget">
+        <script id="_wauabu">
+          var _wau = _wau || [];
+          _wau.push(["dynamic", "kkc8figkgg", "abu", "00142635d675", "small"]);
+        </script>
+        <script async src="https://waust.at/d.js"></script>
+      </div>
+    </div>
+    <p class="visit-label online-label">ONLINE</p>
+  </div>
+</div>
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  
+<!-- ===== KẾT THÚC KHUNG NỘI DUNG CHÍNH ===== -->
+</div>
+
+<div id="imgModal" class="modal">
+  <img id="modalImg">
+</div>
+<!-- ===== NÂNG CẤP: MÀU SẮC / VỀ ĐẦU / REACT ===== -->
+<style>
+:root {
+  --rc-accent: #ffa500;
+  --rc-rgb: 255,165,0;
+  --rc-bg: #001426;
+  --rc-panel1: rgba(0,20,40,.85);
+  --rc-panel2: rgba(0,10,25,.95);
+  --rc-muted: #ffe0ad;
+  --rc-ink: #111;
+}
+html[data-rc-theme="vietnam"] {
+  --rc-accent:#ffda55; --rc-rgb:255,218,85;
+  --rc-bg:#400d16; --rc-panel1:#460d18eb; --rc-panel2:#24070ff5;
+  --rc-muted:#fff0b8;
+}
+html[data-rc-theme="tech"] {
+  --rc-accent:#53d5ff; --rc-rgb:83,213,255;
+  --rc-bg:#071e35; --rc-panel1:#0b2945eb; --rc-panel2:#051626f5;
+  --rc-muted:#c6efff;
+}
+html[data-rc-theme="gold"] {
+  --rc-accent:#e6c569; --rc-rgb:230,197,105;
+  --rc-bg:#201c14; --rc-panel1:#282319eb; --rc-panel2:#14110df5;
+  --rc-muted:#f5e6b9;
+}
+html[data-rc-theme="light"] {
+  --rc-accent:#24518a; --rc-rgb:36,81,138;
+  --rc-bg:#f4f6fb; --rc-panel1:#f6f8fceb; --rc-panel2:#e5edf8f5;
+  --rc-muted:#425574; --rc-ink:#fff;
+}
+/* Chỉ ghi đè màu giao diện, không đổi bố cục gốc. */
+html[data-rc-theme] body,
+html[data-rc-theme] .table,
+html[data-rc-theme] .card h3,
+html[data-rc-theme] .menu a,
+html[data-rc-theme] #abu-countup,
+html[data-rc-theme] #abu-countup .abu-unit strong,
+html[data-rc-theme] #visit-stats .visit-title,
+html[data-rc-theme] #visit-stats .visit-label:not(.online-label) {
+  color:var(--rc-accent);
+}
+html[data-rc-theme] #panel {
+  background:linear-gradient(180deg,var(--rc-panel1),var(--rc-panel2));
+}
+html[data-rc-theme] .menu,
+html[data-rc-theme] #abu-countup,
+html[data-rc-theme] #visit-stats .visit-item {
+  background:var(--rc-bg);
+  border-color:rgba(var(--rc-rgb),.35);
+}
+html[data-rc-theme] .menu a,
+html[data-rc-theme] .table th,
+html[data-rc-theme] .table tr:hover,
+html[data-rc-theme] .card,
+html[data-rc-theme] .leaders .card,
+html[data-rc-theme] #abu-countup .abu-unit {
+  background:rgba(var(--rc-rgb),.12);
+}
+html[data-rc-theme] .menu a:hover,
+html[data-rc-theme] .menu a.active {
+  background:var(--rc-accent); color:var(--rc-ink);
+}
+html[data-rc-theme] h2 {border-left-color:var(--rc-accent);}
+html[data-rc-theme] .table td,
+html[data-rc-theme] .table th,
+html[data-rc-theme] #abu-countup .abu-unit {border-color:rgba(var(--rc-rgb),.3);}
+html[data-rc-theme] #abu-countup .abu-unit span,
+html[data-rc-theme] #abu-countup .abu-date {color:var(--rc-muted);}
+html[data-rc-theme] .card:hover,
+html[data-rc-theme] .highlight-img img {box-shadow:0 0 15px rgba(var(--rc-rgb),.5);}
+html[data-rc-theme="light"] #visit-stats .online-label {color:#14713c;}
+
+#rc-controls {
+  position:fixed !important; inset:auto 0 max(18px, env(safe-area-inset-bottom)) 0;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:0 12px; z-index:10000; pointer-events:none;
+  box-sizing:border-box; isolation:isolate;
+}
+#rc-theme-picker, #rc-top {
+  position:static !important; pointer-events:auto;
+  color:var(--rc-accent); background:var(--rc-bg);
+  border:1px solid var(--rc-accent); border-radius:24px;
+  padding:10px 12px; font:600 14px Arial,sans-serif;
+  box-shadow:0 4px 14px #0005;
+}
+#rc-theme-picker {max-width:170px; cursor:pointer;}
+#rc-top {width:46px; height:46px; font-size:23px; cursor:pointer;}
+#rc-reactions {
+  max-width:660px; margin:36px auto 0; padding:18px 10px;
+  box-sizing:border-box; text-align:center;
+  background:var(--rc-bg); color:var(--rc-accent);
+  border:1px solid rgba(var(--rc-rgb),.35); border-radius:16px;
+}
+#rc-reactions h3 {margin:0 0 16px;}
+#rc-reaction-list {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px;}
+#rc-reaction-list button {
+  min-width:0; padding:8px 2px; border-radius:12px; cursor:pointer;
+  background:rgba(var(--rc-rgb),.07); color:var(--rc-accent);
+  border:1px solid transparent; font-family:inherit;
+}
+#rc-reaction-list button span {display:block; font-size:29px; line-height:1.4;}
+#rc-reaction-list button small {display:block; font-size:11px; overflow-wrap:anywhere;}
+#rc-reaction-list button:hover,
+#rc-reaction-list button[aria-pressed="true"] {
+  background:rgba(var(--rc-rgb),.18); border-color:var(--rc-accent);
+}
+#rc-top[hidden] {display:none !important;}
+#rc-controls:has(#rc-top[hidden]) {justify-content:flex-start;}
+#rc-reaction-list button strong {display:block; font-size:20px; font-variant-numeric:tabular-nums; margin:3px 0;}
+#rc-reaction-list button:disabled {cursor:default; opacity:.7;}
+#rc-reaction-total {font-size:13px; color:var(--rc-muted); margin:14px 0 0;}
+#rc-reaction-message {font-size:13px; color:var(--rc-muted); margin:14px 0 0;}
+@media(max-width:540px) {
+  #rc-reaction-list {grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+</style>
+
+<div id="rc-controls">
+<select id="rc-theme-picker" aria-label="Đổi màu giao diện">
+  <option value="original">🎨 Nguyên bản</option>
+  <option value="vietnam">🇻🇳 Việt Nam</option>
+  <option value="tech">💠 Công nghệ</option>
+  <option value="gold">🏆 Vinh quang</option>
+  <option value="light">☀️ Chế độ sáng</option>
+</select>
+<button id="rc-top" type="button" title="Về đầu trang" aria-label="Về đầu trang" hidden>↑</button>
+</div>
+
+<template id="rc-reaction-template">
+  <section id="rc-reactions">
+    <h3>Bạn cảm thấy thế nào về hành trình này?</h3>
+    <div id="rc-reaction-list" role="group" aria-label="Chọn cảm xúc">
+      <button type="button" disabled data-react="like" aria-pressed="false"><span>👍</span><strong class="rc-count">—</strong><small>Like</small></button>
+      <button type="button" disabled data-react="love" aria-pressed="false"><span>❤️</span><strong class="rc-count">—</strong><small>Yêu thích</small></button>
+      <button type="button" disabled data-react="care" aria-pressed="false"><span>🥰</span><strong class="rc-count">—</strong><small>Thương thương</small></button>
+      <button type="button" disabled data-react="wow" aria-pressed="false"><span>😮</span><strong class="rc-count">—</strong><small>Wow</small></button>
+      <button type="button" disabled data-react="sad" aria-pressed="false"><span>😢</span><strong class="rc-count">—</strong><small>Buồn</small></button>
+      <button type="button" disabled data-react="angry" aria-pressed="false"><span>😡</span><strong class="rc-count">—</strong><small>Tức giận</small></button>
+    </div>
+    <p id="rc-reaction-total">Tổng lượt cảm xúc: —</p>
+    <p id="rc-reaction-message" aria-live="polite">Đang kết nối dữ liệu cảm xúc...</p>
+  </section>
+</template>
+
+<script>
+(function () {
+  const get = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
+  const themeKey = 'abu2024-theme';
+  // Đưa thanh nút ra ngoài panel có transform/backdrop-filter.
+  document.body.appendChild(document.getElementById('rc-controls'));
+  const picker = document.getElementById('rc-theme-picker');
+  function applyTheme(value) {
+    if (!Array.from(picker.options).some(o => o.value === value)) value = 'original';
+    if (value === 'original') delete document.documentElement.dataset.rcTheme;
+    else document.documentElement.dataset.rcTheme = value;
+    picker.value = value;
+  }
+  applyTheme(get(themeKey) || 'original');
+  picker.addEventListener('change', () => {
+    applyTheme(picker.value); save(themeKey,picker.value);
+  });
+
+  const top = document.getElementById('rc-top');
+  const toggleTop = () => { top.hidden = window.scrollY < 300; };
+  window.addEventListener('scroll',toggleTop,{passive:true});
+  toggleTop();
+  top.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+
+  const stats = document.getElementById('visit-stats');
+  const panel = document.getElementById('panel');
+  const content = document.getElementById('rc-reaction-template').content.cloneNode(true);
+  if (stats) stats.before(content);
+  else if (panel) panel.append(content);
+  else return;
+})();
+</script>
+
+<!-- ===== FIREBASE: CHỈ THAY KHỐI firebaseConfig ===== -->
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyB01Jrx83xIgeQrYH7KvtkyZ1ljm47Gzr4",
+  authDomain: "robocon2024-63b20.firebaseapp.com",
+  databaseURL: "https://robocon2024-63b20-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "robocon2024-63b20",
+  storageBucket: "robocon2024-63b20.firebasestorage.app",
+  messagingSenderId: "377409908570",
+  appId: "1:377409908570:web:ed430f62b1d807b93a0d63",
+  measurementId: "G-9KSS1EP3RE"
+};
+
+const buttons = [...document.querySelectorAll('#rc-reaction-list button')];
+const message = document.getElementById('rc-reaction-message');
+const total = document.getElementById('rc-reaction-total');
+const types = ['like','love','care','wow','sad','angry'];
+let votes = {}, uid = null, loaded = false, connected = false;
+let authReady = false, busy = false, failed = false, notice = '';
+
+function render() {
+  const counts = Object.fromEntries(types.map(t => [t,0]));
+  if (loaded) for (const vote of Object.values(votes)) {
+    if (types.includes(vote)) counts[vote]++;
+  }
+  const ownVote = uid ? votes[uid] : null;
+  for (const button of buttons) {
+    const type = button.dataset.react;
+    button.querySelector('.rc-count').textContent = loaded ? counts[type].toLocaleString('vi-VN') : '—';
+    button.setAttribute('aria-pressed', String(type === ownVote));
+    button.disabled = !loaded || !connected || !authReady || busy || failed;
+  }
+  total.textContent = 'Tổng lượt cảm xúc: ' + (loaded ? Object.values(counts).reduce((a,b)=>a+b,0).toLocaleString('vi-VN') : '—');
+  if (failed) message.textContent = notice || 'Không thể kết nối dữ liệu cảm xúc.';
+  else if (busy) message.textContent = 'Đang lưu cảm xúc...';
+  else if (!loaded || !authReady) message.textContent = 'Đang kết nối dữ liệu cảm xúc...';
+  else if (!connected) message.textContent = 'Mất kết nối. Số liệu có thể chưa cập nhật.';
+  else if (notice) message.textContent = notice;
+  else if (ownVote) message.textContent = 'Đã ghi nhận cảm xúc của bạn. Nhấn lại để hủy hoặc chọn cảm xúc khác.';
+  else message.textContent = 'Hãy để lại cảm xúc của bạn!';
+}
+
+async function connectReactions() {
+  if (!buttons.length) return;
+  if (!firebaseConfig.apiKey || !firebaseConfig.databaseURL || !firebaseConfig.projectId || !firebaseConfig.appId) {
+    failed = true;
+    notice = 'Bộ đếm cảm xúc chưa được kết nối.';
+    render();
+    return;
+  }
+  try {
+    const sdk = 'https://www.gstatic.com/firebasejs/12.0.0/';
+    const [{initializeApp}, {getAuth,onAuthStateChanged,signInAnonymously}, {getDatabase,ref,onValue,runTransaction}] = await Promise.all([
+      import(sdk+'firebase-app.js'),
+      import(sdk+'firebase-auth.js'),
+      import(sdk+'firebase-database.js')
+    ]);
+    const app = initializeApp(firebaseConfig,'abu2024-reactions');
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+    const path = 'abu2024/reactions';
+    onAuthStateChanged(auth,user => {
+      uid = user ? user.uid : null;
+      authReady = true;
+      render();
+    });
+    onValue(ref(db,'.info/connected'),snap => {
+      connected = snap.val() === true;
+      render();
+    });
+    onValue(ref(db,path),snap => {
+      votes = snap.val() || {};
+      loaded = true;
+      render();
+    },error => {
+      console.error('React read:',error);
+      failed = true;
+      notice = 'Không đọc được dữ liệu cảm xúc. Vui lòng thử lại sau.';
+      render();
+    });
+    for (const button of buttons) button.addEventListener('click',async () => {
+      if (busy || failed || !connected || !loaded || !authReady) return;
+      busy = true; notice = ''; render();
+      try {
+        const user = auth.currentUser || (await signInAnonymously(auth)).user;
+        uid = user.uid;
+        const type = button.dataset.react;
+        // Giao dịch nguyên tử: đổi hoặc hủy duy nhất một phiếu của UID này.
+        const result = await runTransaction(ref(db,path+'/'+uid), old => old === type ? null : type, {applyLocally:false});
+        if (!result.committed) throw new Error('Reaction not committed');
+      } catch(error) {
+        console.error('React write:',error);
+        notice = 'Chưa lưu được cảm xúc. Vui lòng thử lại.';
+      } finally {
+        busy = false; render();
+      }
+    });
+  } catch(error) {
+    console.error('React setup:',error);
+    failed = true;
+    notice = 'Không kết nối được bộ đếm cảm xúc.';
+    render();
+  }
+}
+render();
+connectReactions();
+</script>
+<!-- ===== KẾT THÚC NÂNG CẤP ===== -->
+
+
+<!-- ====================================== -->
+<!--       TRÌNH PHÁT NHẠC NỀN ROBOCON      -->
+<!-- ====================================== -->
+
+<style>
+
+#rc-music-player {
+  position: fixed;
+  right: 18px;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  z-index: 10001;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  max-width: calc(100vw - 36px);
+  box-sizing: border-box;
+  padding: 8px 16px 8px 8px;
+
+  background: var(--rc-bg, #001426);
+  color: var(--rc-accent, orange);
+
+  border: 1px solid var(--rc-accent, orange);
+  border-radius: 50px;
+
+  box-shadow: 0 4px 18px rgba(0,0,0,.35);
+  font-family: Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow .3s;
+}
+
+#rc-music-player:hover {
+  box-shadow: 0 0 15px
+    rgba(var(--rc-rgb, 255,165,0), .5);
+}
+
+/* ===== ĐĨA THAN ===== */
+
+#rc-music-disc {
+  position: relative;
+
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: repeating-radial-gradient(
+    circle,
+    #101010 0px,
+    #101010 3px,
+    #353535 4px,
+    #161616 5px
+  );
+
+  border: 1px solid #555;
+
+  animation: rc-disc-spin 5s linear infinite;
+  animation-play-state: paused;
+}
+
+/* NHÃN Ở GIỮA ĐĨA */
+
+#rc-music-disc::before {
+  content: "SKH";
+
+  position: absolute;
+  inset: 17px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: var(--rc-accent, orange);
+  color: var(--rc-ink, black);
+
+  font-size: 7px;
+  font-weight: bold;
+}
+
+/* ÁNH SÁNG PHẢN CHIẾU TRÊN ĐĨA */
+
+#rc-music-disc::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background: conic-gradient(
+    transparent 0deg,
+    rgba(255,255,255,.18) 45deg,
+    transparent 90deg,
+    transparent 180deg,
+    rgba(255,255,255,.12) 225deg,
+    transparent 270deg
+  );
+}
+
+/* CHỈ XOAY KHI NHẠC ĐANG PHÁT */
+
+#rc-music-player.playing #rc-music-disc {
+  animation-play-state: running;
+}
+
+@keyframes rc-disc-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===== THÔNG TIN BÀI HÁT ===== */
+
+.rc-music-info {
+  min-width: 0;
+  max-width: 190px;
+}
+
+.rc-music-label {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  opacity: .75;
+  margin-bottom: 4px;
+}
+
+#rc-music-title {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#rc-music-status {
+  display: block;
+  font-size: 10px;
+  margin-top: 5px;
+  color: var(--rc-muted, #ffe0ad);
+}
+
+/* HIỂN THỊ TRÊN ĐIỆN THOẠI */
+
+@media (max-width: 480px) {
+
+  #rc-music-player {
+    right: 12px;
+    bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+    gap: 8px;
+    padding: 6px 12px 6px 6px;
+  }
+
+  #rc-music-disc {
+    width: 40px;
+    height: 40px;
+  }
+
+  #rc-music-disc::before {
+    inset: 12px;
+    font-size: 6px;
+  }
+
+  .rc-music-info {
+    max-width: 135px;
+  }
+
+  #rc-music-title {
+    font-size: 11px;
+  }
+
+  #rc-music-status {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rc-music-disc {
+    animation: none;
+  }
+}
+
+</style>
+
+
+<!-- ===== NÚT PHÁT NHẠC ===== -->
+
+<button id="rc-music-player"
+        type="button"
+        aria-label="Phát nhạc nền"
+        aria-pressed="false">
+
+  <div id="rc-music-disc"
+       aria-hidden="true"></div>
+
+  <div class="rc-music-info">
+
+    <span class="rc-music-label">
+      NHẠC NỀN
+    </span>
+
+    <strong id="rc-music-title">
+Khát Khao Phi Thường × Vinh Quang Đang Chờ Ta - Nguyễn Trần Trung Quân
+    </strong>
+
+    <span id="rc-music-status">
+      ▶ Nhấn để phát nhạc
+    </span>
+
+  </div>
+
+</button>
+
+
+<!-- ===== ĐIỀU KHIỂN NHẠC ===== -->
+
+<script>
+(function () {
+
+  const music = document.getElementById(
+    'rc-background-music'
+  );
+
+  const player = document.getElementById(
+    'rc-music-player'
+  );
+
+  const status = document.getElementById(
+    'rc-music-status'
+  );
+
+  document.body.appendChild(player);
+
+  music.volume = 0.35;
+
+  let hasPlayed = false;
+  let attempt = 0;
+  let waitingForGesture = true;
+
+  function showPlaying(playing, text) {
+
+    player.classList.toggle(
+      'playing', playing
+    );
+
+    player.setAttribute(
+      'aria-pressed', String(playing)
+    );
+
+    player.setAttribute(
+      'aria-label',
+      !music.paused
+        ? 'Tạm dừng nhạc'
+        : 'Phát nhạc nền'
+    );
+
+    status.textContent = text || (
+      playing
+        ? 'Ⅱ Đang phát nhạc'
+        : hasPlayed
+          ? '▶ Tiếp tục phát nhạc'
+          : '▶ Nhấn để phát nhạc'
+    );
+
+  }
+
+  async function startMusic() {
+
+    const id = ++attempt;
+
+    if (music.paused || music.readyState < 3) {
+      showPlaying(false, 'Đang tải nhạc...');
+    }
+
+    try {
+
+      await music.play();
+
+      if (id !== attempt || music.paused) return;
+
+      waitingForGesture = false;
+      hasPlayed = true;
+
+      showPlaying(true);
+
+    } catch (error) {
+
+      if (id !== attempt) return;
+
+      waitingForGesture =
+        error.name === 'NotAllowedError';
+
+      showPlaying(
+        false,
+        waitingForGesture
+          ? '▶ Chạm để phát nhạc'
+          : 'Không phát được nhạc'
+      );
+
+      console.warn(
+        'Music:', error.name, error.message
+      );
+
+    }
+
+  }
+
+  // PHÁT NHẠC KHI TƯƠNG TÁC LẦN ĐẦU
+
+  function firstInteraction(event) {
+
+    if (!event.isTrusted ||
+        !waitingForGesture ||
+        player.contains(event.target)) return;
+
+    waitingForGesture = false;
+
+    startMusic();
+
+  }
+
+  document.addEventListener(
+    'click', firstInteraction, true
+  );
+
+  document.addEventListener(
+    'keydown', firstInteraction, true
+  );
+
+  // NHẤN ĐĨA ĐỂ PHÁT HOẶC DỪNG
+
+  player.addEventListener('click', function () {
+
+    waitingForGesture = false;
+
+    if (music.paused) {
+
+      startMusic();
+
+    } else {
+
+      ++attempt;
+      music.autoplay = false;
+      music.pause();
+
+      showPlaying(false);
+
+    }
+
+  });
+
+  // ĐỒNG BỘ HIỆU ỨNG QUAY ĐĨA
+
+  music.addEventListener('playing', function () {
+
+    waitingForGesture = false;
+    hasPlayed = true;
+
+    showPlaying(true);
+
+  });
+
+  music.addEventListener('pause', function () {
+
+    showPlaying(false);
+
+  });
+
+  music.addEventListener('waiting', function () {
+
+    if (!music.paused) {
+      showPlaying(false, 'Đang tải nhạc...');
+    }
+
+  });
+
+  music.addEventListener('error', function () {
+
+    waitingForGesture = false;
+
+    showPlaying(
+      false, 'Không tải được bài hát'
+    );
+
+  });
+
+  // TỰ ĐỘNG PHÁT NGAY KHI MỞ WEBSITE
+
+  startMusic();
+
+})();
+</script>
+
+<!-- ===== KẾT THÚC TRÌNH PHÁT NHẠC ===== -->
+
+<!-- ===== HIỆU ỨNG CHỮ CHẠY TÊN BÀI HÁT ===== -->
+
+<style>
+
+#rc-music-title {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: clip;
+}
+
+.rc-song-track {
+  display: inline-flex;
+  width: max-content;
+  gap: 35px;
+  white-space: nowrap;
+}
+
+.rc-song-track span {
+  flex-shrink: 0;
+}
+
+/* Chỉ chạy khi tên bài hát quá dài */
+
+.rc-song-track.scrolling {
+  animation: rc-song-scroll
+             var(--song-duration, 12s)
+             linear infinite;
+}
+
+@keyframes rc-song-scroll {
+
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(
+      calc(-50% - 17.5px)
+    );
+  }
+
+}
+
+/* Dừng chữ khi tạm dừng nhạc */
+
+#rc-music-player:not(.playing)
+.rc-song-track {
+  animation-play-state: paused;
+}
+
+/* Tôn trọng thiết lập giảm chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-song-track.scrolling {
+    animation: none;
+  }
+}
+
+</style>
+
+<script>
+(function () {
+
+  const title = document.getElementById(
+    "rc-music-title"
+  );
+
+  if (!title) return;
+
+  const songName = title.textContent.trim();
+
+  const track = document.createElement("span");
+
+  track.className = "rc-song-track";
+
+  const first = document.createElement("span");
+  first.textContent = songName;
+
+  const second = document.createElement("span");
+  second.textContent = songName;
+  second.setAttribute("aria-hidden", "true");
+
+  track.appendChild(first);
+  track.appendChild(second);
+
+  title.replaceChildren(track);
+  title.title = songName;
+
+  function updateMarquee() {
+
+    const isLong =
+      first.scrollWidth > title.clientWidth;
+
+    second.hidden = !isLong;
+    second.style.display = isLong ? "" : "none";
+
+    track.classList.toggle(
+      "scrolling", isLong
+    );
+
+    // Tự điều chỉnh tốc độ theo độ dài tên
+
+    const distance = first.scrollWidth + 35;
+
+    const duration = Math.max(
+      5, distance / 30
+    );
+
+    track.style.setProperty(
+      "--song-duration",
+      duration + "s"
+    );
+
+  }
+
+  updateMarquee();
+
+  window.addEventListener(
+    "resize", updateMarquee
+  );
+
+  if (document.fonts) {
+    document.fonts.ready.then(updateMarquee);
+  }
+
+})();
+</script>
+
+<!-- ===== KẾT THÚC HIỆU ỨNG CHỮ CHẠY ===== -->
+
+<style>
+/* ===== TIÊU ĐỀ VINH QUANG HYUTE ===== */
+
+#hyute-hero {
+  position: absolute;
+  top: max(80px, 13vh);
+  left: 0;
+  width: 100%;
+  z-index: 10;
+
+  box-sizing: border-box;
+  padding: 0 15px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Dòng chữ phía trên */
+
+#hyute-hero .hero-top {
+  color: #ffe5a0;
+  font-size: clamp(12px, 1.4vw, 22px);
+  font-weight: 600;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Tiêu đề chính */
+
+#hyute-hero .hero-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.9vw, 100px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 2px;
+
+  color: #ffd76a;
+
+  background: linear-gradient(
+    110deg,
+    #b88729 0%,
+    #ffda70 25%,
+    #fff5cf 45%,
+    #ffffff 50%,
+    #ffda70 55%,
+    #b88729 100%
+  );
+
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 3px 5px #0009)
+          drop-shadow(0 0 10px #ffc94d55);
+
+  animation: hyuteGold 6s linear infinite;
+}
+
+/* Đường kẻ trang trí */
+
+#hyute-hero .hero-line {
+  width: 35%;
+  max-width: 450px;
+  height: 1px;
+  margin: 12px auto;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffd36a,
+    transparent
+  );
+}
+
+/* Dòng chữ phía dưới */
+
+#hyute-hero .hero-bottom {
+  color: #ffe5a0;
+  font-size: clamp(11px, 1.2vw, 18px);
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Hiệu ứng ánh sáng chạy qua chữ */
+
+@keyframes hyuteGold {
+  from {
+    background-position: 250% center;
+  }
+  to {
+    background-position: 0% center;
+  }
+}
+
+/* Giao diện điện thoại */
+
+@media (max-width: 600px) {
+  #hyute-hero {
+    top: max(80px, 16vh);
+  }
+
+  #hyute-hero .hero-title {
+    font-size: clamp(25px, 7vw, 42px);
+    letter-spacing: 0;
+  }
+
+  #hyute-hero .hero-top,
+  #hyute-hero .hero-bottom {
+    letter-spacing: 2px;
+  }
+
+  #hyute-hero .hero-line {
+    width: 65%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hyute-hero .hero-title {
+    animation: none;
+  }
+}
+</style>
+
+<div id="hyute-hero">
+
+  <div class="hero-top">
+    ABU ROBOCON 2024
+  </div>
+
+  <h1 class="hero-title">
+    VINH QUANG HYUTE
+  </h1>
+
+  <div class="hero-line"></div>
+
+  <div class="hero-bottom">
+    SKH CK1 — VIỆT NAM 2
+  </div>
+
+</div>
+
+</body>
+</html>
