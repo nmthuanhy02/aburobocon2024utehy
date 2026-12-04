@@ -1890,5 +1890,149 @@ Khát Khao Phi Thường × Vinh Quang Đang Chờ Ta - Nguyễn Trần Trung Qu
 
 <!-- ===== KẾT THÚC HIỆU ỨNG CHỮ CHẠY ===== -->
 
+<style>
+/* ===== TIÊU ĐỀ VINH QUANG HYUTE ===== */
+
+#hyute-hero {
+  position: absolute;
+  top: 13vh;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+
+  box-sizing: border-box;
+  padding: 0 15px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Dòng chữ phía trên */
+
+#hyute-hero .hero-top {
+  color: #ffe5a0;
+  font-size: clamp(12px, 1.4vw, 22px);
+  font-weight: 600;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Tiêu đề chính */
+
+#hyute-hero .hero-title {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 3.9vw, 100px);
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 2px;
+
+  color: #ffd76a;
+
+  background: linear-gradient(
+    110deg,
+    #b88729 0%,
+    #ffda70 25%,
+    #fff5cf 45%,
+    #ffffff 50%,
+    #ffda70 55%,
+    #b88729 100%
+  );
+
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  filter: drop-shadow(0 3px 5px #0009)
+          drop-shadow(0 0 10px #ffc94d55);
+
+  animation: hyuteGold 6s linear infinite;
+}
+
+/* Đường kẻ trang trí */
+
+#hyute-hero .hero-line {
+  width: 35%;
+  max-width: 450px;
+  height: 1px;
+  margin: 12px auto;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffd36a,
+    transparent
+  );
+}
+
+/* Dòng chữ phía dưới */
+
+#hyute-hero .hero-bottom {
+  color: #ffe5a0;
+  font-size: clamp(11px, 1.2vw, 18px);
+  font-weight: bold;
+  letter-spacing: 4px;
+  text-shadow: 0 2px 8px #000;
+}
+
+/* Hiệu ứng ánh sáng chạy qua chữ */
+
+@keyframes hyuteGold {
+  from {
+    background-position: 250% center;
+  }
+  to {
+    background-position: 0% center;
+  }
+}
+
+/* Giao diện điện thoại */
+
+@media (max-width: 600px) {
+  #hyute-hero {
+    top: 16vh;
+  }
+
+  #hyute-hero .hero-title {
+    font-size: clamp(25px, 7vw, 42px);
+    letter-spacing: 0;
+  }
+
+  #hyute-hero .hero-top,
+  #hyute-hero .hero-bottom {
+    letter-spacing: 2px;
+  }
+
+  #hyute-hero .hero-line {
+    width: 65%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hyute-hero .hero-title {
+    animation: none;
+  }
+}
+</style>
+
+<div id="hyute-hero">
+
+  <div class="hero-top">
+    ABU ROBOCON 2024
+  </div>
+
+  <h1 class="hero-title">
+    VINH QUANG HYUTE
+  </h1>
+
+  <div class="hero-line"></div>
+
+  <div class="hero-bottom">
+    SKH CK1 — VIỆT NAM 2
+  </div>
+
+</div>
+
 </body>
 </html>
