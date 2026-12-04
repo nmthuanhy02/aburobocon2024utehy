@@ -6,43 +6,6 @@
 <title>Bớp chớp nhất UTEHY</title>
 
 <style>
-body, html {
-  margin: 0;
-  padding: 0;
-  height: 200vh; /* tạo scroll */
-  font-family: Arial;
-}
-
-/* Ảnh nền */
-#bg {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-
-  background: url("images/backg.png") no-repeat center;
-  background-size: cover;
-
-  /* 👇 CHỈNH Ở ĐÂY */
-  background-position: center 70%;
-
-  background-repeat: no-repeat;
-
-  z-index: -1;
-  transition: filter 0.2s;
-}
-
-/* Ảnh chính ở trên */
-/* PANEL ĐEN-XANH */
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bớp chớp nhất UTEHY</title>
-
-<style>
 html {
   scroll-behavior: smooth;
 }
@@ -808,7 +771,6 @@ Hai đội liên tục chặn đứng cơ hội ghi điểm "Mùa vàng" của n
 </div>
 `;
 const thanhtichHTML =`
-<p>
 <div class="highlight-img">
   <img src="images/CUP (2).png">
 </div>
@@ -819,7 +781,7 @@ const thanhtichHTML =`
   <img src="images/chungnhan.jpg">
   <img src="images/2NDRNU.png">
   <img src="images/ABURBC.png">
-</p>`;
+</div>`;
 
 // ===== GÁN NỘI DUNG =====
 document.getElementById("gioithieu-content").innerHTML = gioiThieuContent;
@@ -912,7 +874,7 @@ function enableImageZoom() {
   const modalImg = document.getElementById("modalImg");
 
   document.body.addEventListener("click", function(e) {
-    if (e.target.tagName === "IMG") {
+    if (e.target.tagName === "IMG" && !modal.contains(e.target)) {
       modal.style.display = "flex";
       modalImg.src = e.target.src;
     }
@@ -924,7 +886,7 @@ function enableImageZoom() {
 }
 
 // 👉 GỌI HÀM NGAY DƯỚI
-enableImageZoom();
+document.addEventListener("DOMContentLoaded", enableImageZoom, { once: true });
   const sections = document.querySelectorAll(".section");
 const menuLinks = document.querySelectorAll(".menu a");
 
@@ -932,7 +894,7 @@ window.addEventListener("scroll", () => {
   let current = "";
 
   sections.forEach(section => {
-    const sectionTop = section.offsetTop - 100; // trừ menu
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY - 100; // trừ menu
     const sectionHeight = section.offsetHeight;
 
     if (window.scrollY >= sectionTop &&
@@ -980,7 +942,7 @@ document.querySelectorAll('.menu a').forEach(anchor => {
     e.preventDefault();
 
     const target = document.querySelector(this.getAttribute('href'));
-    smoothScroll(target.offsetTop - 60);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
   </script>
@@ -1065,6 +1027,9 @@ document.querySelectorAll('.menu a').forEach(anchor => {
 
 <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   
+<!-- ===== KẾT THÚC KHUNG NỘI DUNG CHÍNH ===== -->
+</div>
+
 <div id="imgModal" class="modal">
   <img id="modalImg">
 </div>
@@ -1895,7 +1860,7 @@ Khát Khao Phi Thường × Vinh Quang Đang Chờ Ta - Nguyễn Trần Trung Qu
 
 #hyute-hero {
   position: absolute;
-  top: 13vh;
+  top: max(80px, 13vh);
   left: 0;
   width: 100%;
   z-index: 10;
@@ -1991,7 +1956,7 @@ Khát Khao Phi Thường × Vinh Quang Đang Chờ Ta - Nguyễn Trần Trung Qu
 
 @media (max-width: 600px) {
   #hyute-hero {
-    top: 16vh;
+    top: max(80px, 16vh);
   }
 
   #hyute-hero .hero-title {
